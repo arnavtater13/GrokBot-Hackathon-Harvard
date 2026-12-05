@@ -1,0 +1,134 @@
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import { opening, people, type LiveCase, type Person, type Role, type Urgency } from "@/data/cases";
+
+interface PortalState {
+  person: Person | null;
+  live: Record<string, LiveCase>;
+  signIn: (role: Role) => void;
+  signOut: () => void;
+  startOver: () => void;
+  setUrgency: (id: string, urgency: Urgency) => void;
+  setNote: (id: string, note: string) => void;
+  passToEngineer: (id: string) => void;
+  savePlan: (id: string, plan: string) => void;
+  passToManager: (ids: string[]) => void;
+  decide: (id: string, kind: "approve" | "deny" | "condition", text: string) => void;
+}
+
+function cloneOpening() {
+  return structuredClone(opening);
+}
+
+export const usePortal = create<PortalState>()(
+  persist(
+    (set, get) => ({
+      person: null,
+      live: cloneOpening(),
+      signIn: (role) => {
+        const person = people.find((item) => item.role === role) ?? null;
+        set({ person });
+      },
+      signOut: () => set({ person: null }),
+      startOver: () => set({ person: null, live: cloneOpening() }),
+      setUrgency: (id, urgency) => {
+        const current = get().live[id];
+        if (!current) return;
+        set({ live: { ...get().live, [id]: { ...current, urgency } } });
+      },
+      setNote: (id, note) => {
+        const current = get().live[id];
+        if (!current) return;
+        set({ live: { ...get().live, [id]: { ...current, note } } });
+      },
+      passToEngineer: (id) => {
+        const current = get().live[id];
+        if (!current) return;
+        set({
+          live: {
+            ...get().live,
+            [id]: {
+              ...current,
+              stage: "with_engineer",
+              trail: [
+                ...current.trail,
+                { who: "Elena Varga", what: "Passed this to the working engineer." },
+              ],
+            },
+          },
+        });
+      },
+      savePlan: (id, plan) => {
+        const current = get().live[id];
+        if (!current) return;
+        set({ live: { ...get().live, [id]: { ...current, plan } } });
+      },
+      passToManager: (ids) => {
+        const live = { ...get().live };
+        for (const id of ids) {
+          const current = live[id];
+          if (!current) continue;
+          live[id] = {
+            ...current,
+            stage: "with_manager",
+            trail: [...current.trail, { who: "James Okonkwo", what: "Sent you a plan. Have a look." }],
+          };
+        }
+        set({ live });
+      },
+      decide: (id, kind, text) => {
+        const current = get().live[id];
+        if (!current) return;
+        if (kind === "approve") {
+          set({
+            live: {
+              ...get().live,
+              [id]: {
+                ...current,
+                stage: "approved",
+                limit: "",
+                trail: [...current.trail, { who: "Ruth Adler", what: "Approved the plan and the resources asked for." }],
+              },
+            },
+          });
+          return;
+        }
+        if (kind === "deny") {
+          set({
+            live: {
+              ...get().live,
+              [id]: {
+                ...current,
+                stage: "sent_back",
+                note: text || current.note,
+                trail: [
+                  ...current.trail,
+                  { who: "Ruth Adler", what: text ? `Sent it back. ${text}` : "Sent it back." },
+                ],
+              },
+            },
+          });
+          return;
+        }
+        set({
+          live: {
+            ...get().live,
+            [id]: {
+              ...current,
+              stage: "needs_changes",
+              limit: text,
+              trail: [
+                ...current.trail,
+                {
+                  who: "Ruth Adler",
+                  what: text ? `Approved only with this limit: ${text}` : "Approved only with a limit.",
+                },
+              ],
+            },
+          },
+        });
+      },
+    }),
+    { name: "bridgeops-desks", version: 1 },
+  ),
+);

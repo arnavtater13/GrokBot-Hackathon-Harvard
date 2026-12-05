@@ -1,0 +1,62 @@
+import { createServerFn } from "@tanstack/react-start";
+
+export const draftPlan = createServerFn({ method: "POST" })
+  .validator((input: { speech: string; facts: string }) => ({
+    speech: input.speech.slice(0, 2000),
+    facts: input.facts.slice(0, 6000),
+  }))
+  .handler(async ({ data }) => {
+    const apiKey = process.env.XAI_API_KEY;
+    if (!apiKey) return { ok: false as const, error: "The planner is not available right now." };
+
+    const res = await fetch("https://api.x.ai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: "grok-4.5",
+        max_tokens: 700,
+        temperature: 0.2,
+        messages: [
+          {
+            role: "system",
+            content:
+              "You help a bridge working engineer draft a weekly plan for a manager. Use only the facts given. Do not invent dollar totals, quantities, crews, or dates. Write short sentences a non-specialist can read aloud. No codes, no acronyms. Say street and town, not file numbers. Return JSON only: {\"heard\": string, \"steps\": string[], \"conflict\": string, \"ask\": string}.",
+          },
+          {
+            role: "user",
+            content: `What the engineer said:\n${data.speech || "(nothing yet)"}\n\nFacts:\n${data.facts}`,
+          },
+        ],
+      }),
+    });
+
+    if (!res.ok) return { ok: false as const, error: "The planner did not answer." };
+    const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const text = body.choices?.[0]?.message?.content?.trim() ?? "";
+    if (!text) return { ok: false as const, error: "The planner returned an empty draft." };
+    return { ok: true as const, text };
+  });
+
+export function readPlan(text: string) {
+  const cleaned = text.replace(/^```json\s*|\s*```$/g, "").trim();
+  try {
+    const parsed = JSON.parse(cleaned) as {
+      heard?: string;
+      steps?: string[];
+      conflict?: string;
+      ask?: string;
+    };
+    const steps = Array.isArray(parsed.steps) ? parsed.steps.filter(Boolean) : [];
+    return {
+      heard: parsed.heard ?? "",
+      steps,
+      conflict: parsed.conflict ?? "",
+      ask: parsed.ask ?? "",
+    };
+  } catch {
+    return { heard: "", steps: [text], conflict: "", ask: "" };
+  }
+}
