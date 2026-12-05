@@ -1,0 +1,2132 @@
+[
+  {
+    "structure_number": "C200040F1MUNNBI",
+    "bdept": "C-20-004",
+    "town": "Conway",
+    "facility": "HWY   N POLAND RD",
+    "district": "01",
+    "open_flags": 10,
+    "lowest_rating": 2,
+    "adt": 0,
+    "detour_kilos": 8,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 126.0,
+    "score_parts": {
+      "rating": 70,
+      "traffic": 0.0,
+      "detour": 16,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "5f0c1d0ce4c6",
+      "afaba0d0ee40",
+      "b1667dcb4ece",
+      "a2e9a0221d4c",
+      "2b6f3b528f0b",
+      "8bda30db87e2",
+      "568da8eb478f",
+      "6eea0dd3449b",
+      "c180344d0486",
+      "3b65c6156f6d"
+    ]
+  },
+  {
+    "structure_number": "N1400701GMUNNBI",
+    "bdept": "N-14-007",
+    "town": "North Adams",
+    "facility": "HWY   BROWN ST",
+    "district": "01",
+    "open_flags": 6,
+    "lowest_rating": 2,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 114.0,
+    "score_parts": {
+      "rating": 70,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "4123c16dc209",
+      "739514c799f9",
+      "29841306c81b",
+      "b2728f6dd2ee",
+      "08b4ec555f08",
+      "4e6775cfa402"
+    ]
+  },
+  {
+    "structure_number": "C010314DRDOTNBI",
+    "bdept": "C-01-031",
+    "town": "Cambridge",
+    "facility": "US  3 /ST2&16/ALWF",
+    "district": "06",
+    "open_flags": 5,
+    "lowest_rating": 3,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 110.0,
+    "score_parts": {
+      "rating": 60,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "b0233f577fbe",
+      "69f298ad8070",
+      "d4ba0e38bd74",
+      "860a6fd31cfc",
+      "5cca5f490d63"
+    ]
+  },
+  {
+    "structure_number": "B161294VMMBTNBI",
+    "bdept": "B-16-129",
+    "town": "Boston",
+    "facility": "HWY   DORCHSTR AVE",
+    "district": "06",
+    "open_flags": 5,
+    "lowest_rating": 3,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 104.0,
+    "score_parts": {
+      "rating": 60,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "466dadc5f558",
+      "da364eaded9b",
+      "5dfd573d4357",
+      "ea1b484b0369",
+      "318499481729"
+    ]
+  },
+  {
+    "structure_number": "B161093H8DOT634",
+    "bdept": "B-16-109",
+    "town": "Boston",
+    "facility": "HWY   RIVER ST",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 2,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 102.2,
+    "score_parts": {
+      "rating": 70,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 28.2
+    },
+    "flag_ids": [
+      "113cfaab5983"
+    ]
+  },
+  {
+    "structure_number": "B280040KHDOTNBI",
+    "bdept": "B-28-004",
+    "town": "Buckland",
+    "facility": "ST112 ASHFIELD RD",
+    "district": "01",
+    "open_flags": 5,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 100.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "97cb1880d398",
+      "b457e155dd05",
+      "386a0d780d61",
+      "644019dabb39",
+      "11a1f7ccf483"
+    ]
+  },
+  {
+    "structure_number": "C15003042MUNNBI",
+    "bdept": "C-15-003",
+    "town": "Clarksburg",
+    "facility": "HWY   CROSS RD",
+    "district": "01",
+    "open_flags": 5,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 100.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "b7bfd26c1f5b",
+      "a836c31ee30c",
+      "f52b79f41be6",
+      "a8e7a28c3de0",
+      "ea26d34121f4"
+    ]
+  },
+  {
+    "structure_number": "B160524FEDOTNBI",
+    "bdept": "B-16-052",
+    "town": "Boston",
+    "facility": "HWY   BOWKER INT",
+    "district": "06",
+    "open_flags": 5,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 100.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "524d51dafdd9",
+      "e0f3a904fc5e",
+      "d79b73a303ab",
+      "25bca7852d81",
+      "992a4162223e"
+    ]
+  },
+  {
+    "structure_number": "A130140FNMUNNBI",
+    "bdept": "A-13-014",
+    "town": "Ashfield",
+    "facility": "HWY   APPLE VALLEY",
+    "district": "01",
+    "open_flags": 6,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 8,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 96.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 16,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "39bdfbf1a450",
+      "82c9303d974e",
+      "ca0eaa8d0f24",
+      "035e8fa6fac2",
+      "76f05bc6e1a2",
+      "987480fed98d"
+    ]
+  },
+  {
+    "structure_number": "N0800506BMUNNBI",
+    "bdept": "N-08-005",
+    "town": "New Marlborough",
+    "facility": "HWY   CAMPBEL FALL",
+    "district": "01",
+    "open_flags": 5,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 96.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "90f4a5353a77",
+      "747f99619822",
+      "bf1de8c41402",
+      "6c68c7c60deb",
+      "d34932c7136c"
+    ]
+  },
+  {
+    "structure_number": "C1000303HMUNNBI",
+    "bdept": "C-10-003",
+    "town": "Cheshire",
+    "facility": "HWY   SAND MILL RD",
+    "district": "01",
+    "open_flags": 11,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 96.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "61c0c18df1cf",
+      "da3a36fda846",
+      "5af696cd6a81",
+      "76dae3f249d0",
+      "73855557ba38",
+      "99ecd8b10dd0",
+      "c40167722b99",
+      "b6f8324c5b5a",
+      "2932b9539cdf",
+      "0531408631d4",
+      "f1142e01d22d"
+    ]
+  },
+  {
+    "structure_number": "S170363BKDOTNBI",
+    "bdept": "S-17-036",
+    "town": "Somerville",
+    "facility": "I  93 NB OFFRAMP",
+    "district": "04",
+    "open_flags": 4,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 96.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "aa775527b215",
+      "44b1f52599ad",
+      "447f446f0ce4",
+      "53052e56490c"
+    ]
+  },
+  {
+    "structure_number": "B160434TFDOTNBI",
+    "bdept": "B-16-043",
+    "town": "Boston",
+    "facility": "HWY   TREMONT ST",
+    "district": "06",
+    "open_flags": 7,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 94.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "787404be90ad",
+      "75f3096c3a18",
+      "235cf5bd99f4",
+      "7069f94b8f5b",
+      "9e80191014c1",
+      "8933e5df4bf4",
+      "09c02afd3ee2"
+    ]
+  },
+  {
+    "structure_number": "B160444TEDOTNBI",
+    "bdept": "B-16-044",
+    "town": "Boston",
+    "facility": "HWY   ARLINGTON ST",
+    "district": "06",
+    "open_flags": 3,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 94.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "f06033b805dd",
+      "654169262c9b",
+      "c16218b10e67"
+    ]
+  },
+  {
+    "structure_number": "B160804RQDOTNBI",
+    "bdept": "B-16-080",
+    "town": "Boston",
+    "facility": "HWY   SHAWMUT AVE",
+    "district": "06",
+    "open_flags": 7,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 94.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "53da38431fa3",
+      "9a59999141d9",
+      "4cde8f2334c6",
+      "95f33e6c062e",
+      "67c9fff18cf6",
+      "d8e4b10d510d",
+      "6fe2888669e8"
+    ]
+  },
+  {
+    "structure_number": "B160813HPDOT634",
+    "bdept": "B-16-081",
+    "town": "Boston",
+    "facility": "HWY   TRMNT-ARLNGT",
+    "district": "06",
+    "open_flags": 6,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 94.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "5a9584bcc82c",
+      "4afcadb6ba31",
+      "d25df3e8e32c",
+      "bdebc161a877",
+      "3c3d761dd2a4",
+      "efbc169a0c17"
+    ]
+  },
+  {
+    "structure_number": "B164574EEMDCNBI",
+    "bdept": "B-16-457",
+    "town": "Boston",
+    "facility": "HWY   STORRW DR WB",
+    "district": "06",
+    "open_flags": 3,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 94.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "7152109c7e29",
+      "7a26398fec05",
+      "1cce688319ec"
+    ]
+  },
+  {
+    "structure_number": "B160784RNDOTNBI",
+    "bdept": "B-16-078",
+    "town": "Boston",
+    "facility": "HWY   HARRISON AVE",
+    "district": "06",
+    "open_flags": 3,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 94.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "e5fa74527ba3",
+      "2ed6dade866d",
+      "352240c519eb"
+    ]
+  },
+  {
+    "structure_number": "A130270FPMUNNBI",
+    "bdept": "A-13-027",
+    "town": "Ashfield",
+    "facility": "HWY   BELDINGVILLE",
+    "district": "01",
+    "open_flags": 4,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 6,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 92.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 12,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "354b50a0e693",
+      "578f663a0e9f",
+      "535b4d54beab",
+      "40bbebad2abb"
+    ]
+  },
+  {
+    "structure_number": "A130200FMMUNNBI",
+    "bdept": "A-13-020",
+    "town": "Ashfield",
+    "facility": "HWY   APPLE VALLEY",
+    "district": "01",
+    "open_flags": 2,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 6,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 90.2,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 12,
+      "scour": 0,
+      "flags": 28.2
+    },
+    "flag_ids": [
+      "4e5831c9990e",
+      "113996acc29d"
+    ]
+  },
+  {
+    "structure_number": "B030520DADOT634",
+    "bdept": "B-03-052",
+    "town": "Becket",
+    "facility": "HWY   HIGH ST",
+    "district": "01",
+    "open_flags": 7,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 90.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "bf34618704fe",
+      "ee42911ea7bd",
+      "895b8cfb4964",
+      "0cc842c96db6",
+      "885501078b30",
+      "067c595b4235",
+      "e288b9e6780c"
+    ]
+  },
+  {
+    "structure_number": "B163654FDDOTNBI",
+    "bdept": "B-16-365",
+    "town": "Boston",
+    "facility": "HWY   COMM AV OFRP",
+    "district": "06",
+    "open_flags": 6,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": 5,
+    "scour_is_critical": false,
+    "score": 90.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "e0f111d0af97",
+      "2745e059c263",
+      "cfb2756b3d5a",
+      "1484af7a9064",
+      "33ee6bc0ddba",
+      "05327b18d10e"
+    ]
+  },
+  {
+    "structure_number": "C010394DNDOTNBI",
+    "bdept": "C-01-039",
+    "town": "Cambridge",
+    "facility": "ST  3 NB/MEMORL DR",
+    "district": "06",
+    "open_flags": 4,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 90.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "703e27cabfcd",
+      "7eba497ef338",
+      "5c8966df1353",
+      "df856ef2d233"
+    ]
+  },
+  {
+    "structure_number": "B161263FHDOTNBI",
+    "bdept": "B-16-126",
+    "town": "Boston",
+    "facility": "HWY   W FOURTH ST",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 84.6,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 38.6
+    },
+    "flag_ids": [
+      "51483df76c74",
+      "5c503eddbfec"
+    ]
+  },
+  {
+    "structure_number": "P100650B3DOTNBI",
+    "bdept": "P-10-065",
+    "town": "Pittsfield",
+    "facility": "US 20 W HOUSATONIC",
+    "district": "01",
+    "open_flags": 3,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 84.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "a6a3ed1c660b",
+      "047d64bb3363",
+      "76d4e24e0369"
+    ]
+  },
+  {
+    "structure_number": "B161173HFDOT634",
+    "bdept": "B-16-117",
+    "town": "Boston",
+    "facility": "HWY   BELLEVUE ST",
+    "district": "06",
+    "open_flags": 4,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 84.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "12bac7245f47",
+      "1a5e0aeadb15",
+      "00dc54a979e7",
+      "208b2989c8e8"
+    ]
+  },
+  {
+    "structure_number": "B1603438BMUNNBI",
+    "bdept": "B-16-034",
+    "town": "Boston",
+    "facility": "HWY   SUMMER ST",
+    "district": "06",
+    "open_flags": 5,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 84.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "b27173f843a5",
+      "b8482c9f4dd1",
+      "7788c6470e08",
+      "dc3c2e2a869d",
+      "237db8d6e2c0"
+    ]
+  },
+  {
+    "structure_number": "S0300202BMUNNBI",
+    "bdept": "S-03-002",
+    "town": "Sandisfield",
+    "facility": "ST 57 SANDISFLD RD",
+    "district": "01",
+    "open_flags": 6,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 84.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "cab4596ea740",
+      "5546fb6df457",
+      "9556137a8935",
+      "5ca3f2159b0e",
+      "800a47c9237b",
+      "a490d9de22b0"
+    ]
+  },
+  {
+    "structure_number": "S1003409QDOTNBI",
+    "bdept": "S-10-034",
+    "town": "Sheffield",
+    "facility": "US  7 S MAIN ST",
+    "district": "01",
+    "open_flags": 4,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 5,
+    "scour_is_critical": false,
+    "score": 84.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "0fdd26d19a2d",
+      "9ef8a8bb1d7c",
+      "7a084197a6d0",
+      "75c065f3eebd"
+    ]
+  },
+  {
+    "structure_number": "S17012AE7DOT634",
+    "bdept": "S-17-012",
+    "town": "Somerville",
+    "facility": "HWY   CEDAR ST",
+    "district": "04",
+    "open_flags": 2,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 84.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "d9822812154f",
+      "aa2e29a613c5"
+    ]
+  },
+  {
+    "structure_number": "B1623639UDOTNBI",
+    "bdept": "B-16-236",
+    "town": "Boston",
+    "facility": "ST  1 A",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 84.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "fc6acf8df3f3",
+      "639676cd1fb3"
+    ]
+  },
+  {
+    "structure_number": "B160174WXDOTNBI",
+    "bdept": "B-16-017",
+    "town": "Boston",
+    "facility": "US  1 SB/L MYSTC U",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 8,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 83.9,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 16,
+      "scour": 0,
+      "flags": 27.9
+    },
+    "flag_ids": [
+      "249e5cce56f4"
+    ]
+  },
+  {
+    "structure_number": "B160614RMDOTNBI",
+    "bdept": "B-16-061",
+    "town": "Boston",
+    "facility": "I  90 WB",
+    "district": "06",
+    "open_flags": 3,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 82.6,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 32.6
+    },
+    "flag_ids": [
+      "e9d6f7415b1d",
+      "05ba65f45e39",
+      "c7cd702f97a6"
+    ]
+  },
+  {
+    "structure_number": "B161814ENDOTNBI",
+    "bdept": "B-16-181",
+    "town": "Boston",
+    "facility": "HWY   W ROXBRY PKY",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 82.3,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 28.3
+    },
+    "flag_ids": [
+      "77e553f9c4fc",
+      "53f3d9a2e139"
+    ]
+  },
+  {
+    "structure_number": "S260154H2DOTNBI",
+    "bdept": "S-26-015",
+    "town": "Stockbridge",
+    "facility": "I  90 WB",
+    "district": "01",
+    "open_flags": 3,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 1,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 82.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 2,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "2a1e432fc825",
+      "cd258b0fc080",
+      "7bf9811e4b21"
+    ]
+  },
+  {
+    "structure_number": "N050090A1DOTNBI",
+    "bdept": "N-05-009",
+    "town": "New Ashford",
+    "facility": "US  7 NEW ASHFORD",
+    "district": "01",
+    "open_flags": 4,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": 5,
+    "scour_is_critical": false,
+    "score": 80.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "ea51daab4a0a",
+      "834b7e77ecc5",
+      "ccdf6f095ddd",
+      "8f9487a17c0c"
+    ]
+  },
+  {
+    "structure_number": "S170394E6DOTNBI",
+    "bdept": "S-17-039",
+    "town": "Somerville",
+    "facility": "ST 28 SB/MCGRATH",
+    "district": "04",
+    "open_flags": 3,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 80.0,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "5221126214a6",
+      "257f3304c068",
+      "08ee796f3ff5"
+    ]
+  },
+  {
+    "structure_number": "B163554RPDOTNBI",
+    "bdept": "B-16-355",
+    "town": "Boston",
+    "facility": "I  90 WB ON-RAMP E",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 78.6,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 28.6
+    },
+    "flag_ids": [
+      "af460f177e69"
+    ]
+  },
+  {
+    "structure_number": "B166118Y3DOTNBI",
+    "bdept": "B-16-611",
+    "town": "Boston",
+    "facility": "US  1 RAMP S-TB",
+    "district": "06",
+    "open_flags": 3,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 4,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 78.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 8,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "c48c5476910e",
+      "57112f3240fe",
+      "1d5a22497c83"
+    ]
+  },
+  {
+    "structure_number": "H05010010DOTNBI",
+    "bdept": "H-05-010",
+    "town": "Hancock",
+    "facility": "ST 43 MAIN RD",
+    "district": "01",
+    "open_flags": 3,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 76.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "3dd3c8259405",
+      "6aa4cc6b7639",
+      "7a1d5a6e517e"
+    ]
+  },
+  {
+    "structure_number": "B1664991GDOTNBI",
+    "bdept": "B-16-649",
+    "town": "Boston",
+    "facility": "HWY   MASS AV CONN",
+    "district": "06",
+    "open_flags": 3,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 76.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "5246ac6981a8",
+      "609175b8eb88",
+      "6a43440ea416"
+    ]
+  },
+  {
+    "structure_number": "B161772KYDOTNBI",
+    "bdept": "B-16-177",
+    "town": "Boston",
+    "facility": "ST109 SPRING ST",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": 7,
+    "scour_is_critical": false,
+    "score": 76.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "d07f533fc1f7",
+      "3f6e572d7695"
+    ]
+  },
+  {
+    "structure_number": "B161073HADOT634",
+    "bdept": "B-16-107",
+    "town": "Boston",
+    "facility": "HWY   CANTERBRY ST",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 4,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 75.0,
+    "score_parts": {
+      "rating": 50,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 21.0
+    },
+    "flag_ids": [
+      "1417d206ba34"
+    ]
+  },
+  {
+    "structure_number": "C180360GEMUNNBI",
+    "bdept": "C-18-036",
+    "town": "Colrain",
+    "facility": "HWY   HEATH RD",
+    "district": "01",
+    "open_flags": 6,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 74.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "0d274311193a",
+      "da96e1221201",
+      "35597506ab6b",
+      "6eecb3bdbdfa",
+      "853affff2d1e",
+      "76da46096f27"
+    ]
+  },
+  {
+    "structure_number": "B160964VDMBTNBI",
+    "bdept": "B-16-096",
+    "town": "Boston",
+    "facility": "HWY   ATHERTON ST",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 74.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "d9f161774ff2",
+      "86c19e807f4b"
+    ]
+  },
+  {
+    "structure_number": "B160174X2DOTNBI",
+    "bdept": "B-16-017",
+    "town": "Boston",
+    "facility": "US  1 SB/TOLL UPPR",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 8,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 73.3,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 16,
+      "scour": 0,
+      "flags": 17.3
+    },
+    "flag_ids": [
+      "2991a2eaade3",
+      "41a8d1f3500f"
+    ]
+  },
+  {
+    "structure_number": "P10060079MUNNBI",
+    "bdept": "P-10-060",
+    "town": "Pittsfield",
+    "facility": "HWY   HUNGERFORD",
+    "district": "01",
+    "open_flags": 2,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 7,
+    "scour_is_critical": false,
+    "score": 73.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 39.0
+    },
+    "flag_ids": [
+      "3ffdea7b45c2",
+      "e3e2e2d2fdc8"
+    ]
+  },
+  {
+    "structure_number": "S170093G6DOT634",
+    "bdept": "S-17-009",
+    "town": "Somerville",
+    "facility": "HWY   SYCAMORE ST",
+    "district": "04",
+    "open_flags": 2,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 72.3,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 28.3
+    },
+    "flag_ids": [
+      "bd79a2105bdf",
+      "c43011ad9ed2"
+    ]
+  },
+  {
+    "structure_number": "B166059U0DOTNBI",
+    "bdept": "B-16-605",
+    "town": "Boston",
+    "facility": "I  93 RAMPS SN NS",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 6,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 70.9,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 12,
+      "scour": 0,
+      "flags": 28.9
+    },
+    "flag_ids": [
+      "ff20efe1ca1d"
+    ]
+  },
+  {
+    "structure_number": "S170183GDDOT634",
+    "bdept": "S-17-018",
+    "town": "Somerville",
+    "facility": "HWY   DANE ST",
+    "district": "04",
+    "open_flags": 1,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 69.9,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 25.9
+    },
+    "flag_ids": [
+      "03fe80d02659"
+    ]
+  },
+  {
+    "structure_number": "B16105390MUNNBI",
+    "bdept": "B-16-105",
+    "town": "Boston",
+    "facility": "HWY   BLAKEMORE ST",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 67.3,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 23.3
+    },
+    "flag_ids": [
+      "90f8a5a4a610"
+    ]
+  },
+  {
+    "structure_number": "B1601637RMUNNBI",
+    "bdept": "B-16-016",
+    "town": "Boston",
+    "facility": "HWY   N WSHNGTN ST",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 66.7,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 30.7
+    },
+    "flag_ids": [
+      "ff7d1f7785c6",
+      "e3b1cb7481ce"
+    ]
+  },
+  {
+    "structure_number": "B163854VWMBTNBI",
+    "bdept": "B-16-385",
+    "town": "Boston",
+    "facility": "HWY   CEDAR ST",
+    "district": "06",
+    "open_flags": 3,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 66.4,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 32.4
+    },
+    "flag_ids": [
+      "a73765e0ad1d",
+      "7a32540cfaf0",
+      "c5f0459ab364"
+    ]
+  },
+  {
+    "structure_number": "B166598MDDOTNBI",
+    "bdept": "B-16-659",
+    "town": "Boston",
+    "facility": "I  93 RAMP XX",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 65.2,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 29.2
+    },
+    "flag_ids": [
+      "f36d4278703c"
+    ]
+  },
+  {
+    "structure_number": "A130010KBDOTNBI",
+    "bdept": "A-13-001",
+    "town": "Ashfield",
+    "facility": "ST112 ASHFIELD MT",
+    "district": "01",
+    "open_flags": 5,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 64.3,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 34.3
+    },
+    "flag_ids": [
+      "cc97ecb2c8bb",
+      "bad8d5d57358",
+      "3b112afbae9e",
+      "d63485ddd801",
+      "68ff62c2c2e7"
+    ]
+  },
+  {
+    "structure_number": "W22007AUHDOTNBI",
+    "bdept": "W-22-007",
+    "town": "West Stockbridge",
+    "facility": "ST 41 /ST102/ALBNY",
+    "district": "01",
+    "open_flags": 2,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 64.0,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "135ec2638adc",
+      "149725b03e55"
+    ]
+  },
+  {
+    "structure_number": "A130230FLMUNNBI",
+    "bdept": "A-13-023",
+    "town": "Ashfield",
+    "facility": "HWY   BULLITT RD",
+    "district": "01",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 6,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 63.6,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 12,
+      "scour": 0,
+      "flags": 21.6
+    },
+    "flag_ids": [
+      "d35e44724f36"
+    ]
+  },
+  {
+    "structure_number": "A130150FKMUNNBI",
+    "bdept": "A-13-015",
+    "town": "Ashfield",
+    "facility": "HWY   BELDNGVIL RD",
+    "district": "01",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 61.4,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 21.4
+    },
+    "flag_ids": [
+      "82988f089d30"
+    ]
+  },
+  {
+    "structure_number": "B165629GVMPANBI",
+    "bdept": "B-16-562",
+    "town": "Boston",
+    "facility": "HWY   RAMP E-T",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 1,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 60.7,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 2,
+      "scour": 0,
+      "flags": 28.7
+    },
+    "flag_ids": [
+      "1de9a28d20db"
+    ]
+  },
+  {
+    "structure_number": "B160683GWDOT634",
+    "bdept": "B-16-068",
+    "town": "Boston",
+    "facility": "HWY   MYSTIC AVE",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 5,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 59.4,
+    "score_parts": {
+      "rating": 40,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 9.4
+    },
+    "flag_ids": [
+      "638a3c7b1420"
+    ]
+  },
+  {
+    "structure_number": "B165758YJDOTNBI",
+    "bdept": "B-16-575",
+    "town": "Boston",
+    "facility": "I  93 RAMP SN",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 58.8,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 28.8
+    },
+    "flag_ids": [
+      "9382b274e8b9"
+    ]
+  },
+  {
+    "structure_number": "B165965VRDOTNBI",
+    "bdept": "B-16-596",
+    "town": "Boston",
+    "facility": "HWY   D ST",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 1,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 57.9,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 2,
+      "scour": 0,
+      "flags": 35.9
+    },
+    "flag_ids": [
+      "dc3749733007",
+      "1e496ce51446"
+    ]
+  },
+  {
+    "structure_number": "B16004B5JMUNNBI",
+    "bdept": "B-16-004",
+    "town": "Boston",
+    "facility": "ST145 SARATOGA ST",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 5,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 57.8,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 10,
+      "scour": 0,
+      "flags": 27.8
+    },
+    "flag_ids": [
+      "3993d0e7b73e"
+    ]
+  },
+  {
+    "structure_number": "B166457LFDOTNBI",
+    "bdept": "B-16-645",
+    "town": "Boston",
+    "facility": "HWY   S BOS BYPASS",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 57.5,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 23.5
+    },
+    "flag_ids": [
+      "feae28181385"
+    ]
+  },
+  {
+    "structure_number": "B160114F2DOTNBI",
+    "bdept": "B-16-011",
+    "town": "Boston",
+    "facility": "HWY   N HARVARD ST",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 5,
+    "scour_is_critical": false,
+    "score": 57.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 23.0
+    },
+    "flag_ids": [
+      "8103a198b3e4"
+    ]
+  },
+  {
+    "structure_number": "B1669168VDOTNBI",
+    "bdept": "B-16-691",
+    "town": "Boston",
+    "facility": "I  93 RAMP LC-N",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 6,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 56.5,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 12,
+      "scour": 0,
+      "flags": 24.5
+    },
+    "flag_ids": [
+      "179c66821fcf"
+    ]
+  },
+  {
+    "structure_number": "A130250FJMUNNBI",
+    "bdept": "A-13-025",
+    "town": "Ashfield",
+    "facility": "HWY   BURTON HLL R",
+    "district": "01",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 55.8,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 21.8
+    },
+    "flag_ids": [
+      "ec52393e3050"
+    ]
+  },
+  {
+    "structure_number": "B161593HCDOT634",
+    "bdept": "B-16-159",
+    "town": "Boston",
+    "facility": "HWY   HARVARD ST",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 52.4,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 28.4
+    },
+    "flag_ids": [
+      "d4318fce8825"
+    ]
+  },
+  {
+    "structure_number": "W09009BU0MUNNBI",
+    "bdept": "W-09-009",
+    "town": "Washington",
+    "facility": "HWY   FROST RD",
+    "district": "01",
+    "open_flags": 6,
+    "lowest_rating": null,
+    "adt": 0,
+    "detour_kilos": 6,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 52.0,
+    "score_parts": {
+      "rating": 0,
+      "traffic": 0.0,
+      "detour": 12,
+      "scour": 0,
+      "flags": 40
+    },
+    "flag_ids": [
+      "fae494eb9dc4",
+      "1fecabda28ca",
+      "25ae40c39ea1",
+      "223400fc8278",
+      "0e8026280553",
+      "997452c2b2e7"
+    ]
+  },
+  {
+    "structure_number": "A130240EFMUNNBI",
+    "bdept": "A-13-024",
+    "town": "Ashfield",
+    "facility": "HWY   WILLIAMSBURG",
+    "district": "01",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": 4,
+    "scour_is_critical": false,
+    "score": 51.7,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 21.7
+    },
+    "flag_ids": [
+      "d4323a08e472"
+    ]
+  },
+  {
+    "structure_number": "B166718TLDOTNBI",
+    "bdept": "B-16-671",
+    "town": "Boston",
+    "facility": "I  93 RAMP MW",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 3,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 50.3,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 6,
+      "scour": 0,
+      "flags": 24.3
+    },
+    "flag_ids": [
+      "1e7b23ae7ea1",
+      "93038be261e7"
+    ]
+  },
+  {
+    "structure_number": "A13028C6VMUNNBI",
+    "bdept": "A-13-028",
+    "town": "Ashfield",
+    "facility": "HWY   WATSON RD",
+    "district": "01",
+    "open_flags": 1,
+    "lowest_rating": 8,
+    "adt": 0,
+    "detour_kilos": 9,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 50.0,
+    "score_parts": {
+      "rating": 10,
+      "traffic": 0.0,
+      "detour": 18,
+      "scour": 0,
+      "flags": 22.0
+    },
+    "flag_ids": [
+      "052979e1f65f"
+    ]
+  },
+  {
+    "structure_number": "B160954VCMBTNBI",
+    "bdept": "B-16-095",
+    "town": "Boston",
+    "facility": "HWY   CENTRE ST",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 49.7,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 19.7
+    },
+    "flag_ids": [
+      "a3cd9838b9cd",
+      "a5c7f30e8414"
+    ]
+  },
+  {
+    "structure_number": "P1002301RMUNNBI",
+    "bdept": "P-10-023",
+    "town": "Pittsfield",
+    "facility": "HWY   POMEROY AVE",
+    "district": "01",
+    "open_flags": 1,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": 8,
+    "scour_is_critical": false,
+    "score": 49.4,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 25.4
+    },
+    "flag_ids": [
+      "e298510944ac"
+    ]
+  },
+  {
+    "structure_number": "S17011AW2DOT634",
+    "bdept": "S-17-011",
+    "town": "Somerville",
+    "facility": "HWY   LOWELL ST",
+    "district": "04",
+    "open_flags": 2,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 48.7,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 28.7
+    },
+    "flag_ids": [
+      "1140fad840d3",
+      "03918921a438"
+    ]
+  },
+  {
+    "structure_number": "S170193GCDOT634",
+    "bdept": "S-17-019",
+    "town": "Somerville",
+    "facility": "HWY   BEACON ST",
+    "district": "04",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 48.6,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 14.6
+    },
+    "flag_ids": [
+      "65ecb7d30df0"
+    ]
+  },
+  {
+    "structure_number": "B16167AQFDOT634",
+    "bdept": "B-16-167",
+    "town": "Boston",
+    "facility": "HWY   RIVER ST",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 47.4,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 23.4
+    },
+    "flag_ids": [
+      "eeefafca53db"
+    ]
+  },
+  {
+    "structure_number": "B160974VEMBTNBI",
+    "bdept": "B-16-097",
+    "town": "Boston",
+    "facility": "HWY   BOYLSTON ST",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 2,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 44.0,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 4,
+      "scour": 0,
+      "flags": 10.0
+    },
+    "flag_ids": [
+      "5a3401e0e95f"
+    ]
+  },
+  {
+    "structure_number": "B16558A8UMPANBI",
+    "bdept": "B-16-558",
+    "town": "Boston",
+    "facility": "HWY   RAMP T-A/D",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 6,
+    "adt": 0,
+    "detour_kilos": 1,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 43.1,
+    "score_parts": {
+      "rating": 30,
+      "traffic": 0.0,
+      "detour": 2,
+      "scour": 0,
+      "flags": 11.1
+    },
+    "flag_ids": [
+      "1d18294551ee"
+    ]
+  },
+  {
+    "structure_number": "B1659057VMPANBI",
+    "bdept": "B-16-590",
+    "town": "Boston",
+    "facility": "ST  1 A/RP E-1ASB",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 42.7,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 22.7
+    },
+    "flag_ids": [
+      "ce3f256e8ff1",
+      "e0301f9d5f07"
+    ]
+  },
+  {
+    "structure_number": "B1658658KMPANBI",
+    "bdept": "B-16-586",
+    "town": "Boston",
+    "facility": "I  90 EB & RP1ANB",
+    "district": "06",
+    "open_flags": 2,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 0,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 38.3,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 0,
+      "scour": 0,
+      "flags": 18.3
+    },
+    "flag_ids": [
+      "3add01365a02",
+      "e17fad76be82"
+    ]
+  },
+  {
+    "structure_number": "B166679QPDOTNBI",
+    "bdept": "B-16-667",
+    "town": "Boston",
+    "facility": "I  93 RMPS X  XE",
+    "district": "06",
+    "open_flags": 1,
+    "lowest_rating": 7,
+    "adt": 0,
+    "detour_kilos": 1,
+    "scour_critical": null,
+    "scour_is_critical": false,
+    "score": 34.0,
+    "score_parts": {
+      "rating": 20,
+      "traffic": 0.0,
+      "detour": 2,
+      "scour": 0,
+      "flags": 12.0
+    },
+    "flag_ids": [
+      "5698f9026d35"
+    ]
+  }
+]
