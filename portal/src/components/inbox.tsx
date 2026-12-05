@@ -70,6 +70,19 @@ const EVIDENCE_LABEL: Record<string, string> = {
   storm_event: "NOAA storm",
 };
 
+const DESKS: { id: string; label: string; checks: string[] | null }[] = [
+  { id: "all", label: "All desks", checks: null },
+  { id: "inspector", label: "Inspection", checks: ["RATING_CONFLICT"] },
+  { id: "engineer", label: "Working engineer", checks: ["SEVERITY_MISMATCH", "ASAP_NO_WORK_ORDER"] },
+  { id: "manager", label: "Manager", checks: ["FLOOD_NO_FOLLOWUP", "DEFERRED_URGENT", "FAST_DETERIORATION"] },
+];
+
+export function flagsForFile(name: string) {
+  const base = name.split(/[/\\]/).pop()?.toLowerCase() ?? "";
+  if (!base) return [];
+  return FLAGS.filter((flag) => flag.report_file.toLowerCase().endsWith(base));
+}
+
 const EXAMPLES = [
   { id: "becket", label: "Becket undermining", bdept: "B-03-052", check: "SEVERITY_MISMATCH" },
   { id: "rating", label: "B-16-117 rating clash", bdept: "B-16-117", check: "RATING_CONFLICT" },
@@ -86,6 +99,7 @@ function findExample(example: (typeof EXAMPLES)[number]) {
 
 export function Inbox({ embedded = false }: { embedded?: boolean }) {
   const [filter, setFilter] = useState("ALL");
+  const [desk, setDesk] = useState("all");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(FLAGS[0]?.id ?? "");
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
@@ -108,7 +122,9 @@ export function Inbox({ embedded = false }: { embedded?: boolean }) {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const allowed = DESKS.find((item) => item.id === desk)?.checks;
     return FLAGS.filter((flag) => {
+      if (allowed && !allowed.includes(flag.check)) return false;
       if (filter !== "ALL" && flag.check !== filter) return false;
       if (!q) return true;
       return (
@@ -118,7 +134,7 @@ export function Inbox({ embedded = false }: { embedded?: boolean }) {
         flag.structure_number.toLowerCase().includes(q)
       );
     });
-  }, [filter, query]);
+  }, [filter, query, desk]);
 
   const selected = FLAGS.find((flag) => flag.id === selectedId) ?? visible[0] ?? FLAGS[0];
   const counts = useMemo(() => {
@@ -232,6 +248,20 @@ export function Inbox({ embedded = false }: { embedded?: boolean }) {
               className="min-h-11 w-full rounded-card border border-line bg-card px-3 text-sm outline-none"
             />
           </label>
+          <div className="mb-3 flex max-w-full gap-2 overflow-x-auto pb-1">
+            {DESKS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setDesk(item.id)}
+                className={`min-h-11 shrink-0 rounded-full px-3 text-xs font-medium ${
+                  desk === item.id ? "bg-brass text-on-brass" : "border border-line bg-card text-ink"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
           <div className="mb-3 flex max-w-full gap-2 overflow-x-auto pb-1">
             {CHECKS.map((check) => {
               const active = filter === check.id;

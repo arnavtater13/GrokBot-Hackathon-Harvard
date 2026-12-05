@@ -68,7 +68,7 @@ export function EngineerView() {
       if (result.ok) {
         const parsed = readPlan(result.text);
         const fromModel = [parsed.heard, ...parsed.steps, parsed.conflict, parsed.ask].filter(Boolean).join("\n\n");
-        if (fromModel.trim()) written = fromModel;
+        if (fromModel.trim() && /Monday|Tuesday|Wednesday/.test(fromModel)) written = fromModel;
       }
     } catch {
       written = plainPlan(ids, speech);

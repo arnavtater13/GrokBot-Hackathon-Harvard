@@ -22,7 +22,7 @@ export function DeskSwitch({ current, onPick }: { current?: Role; onPick: (role:
       </button>
       {open ? (
         <div className="absolute right-0 z-30 mt-2 w-52 rounded-xl border border-[#1d4e73] bg-[#071422] p-2 shadow-2xl">
-          <p className="px-2 pb-1 text-[10px] uppercase tracking-[0.18em] text-muted">Preview desks</p>
+          <p className="px-2 pb-1 text-[10px] uppercase tracking-[0.18em] text-muted">Switch</p>
           {desks.map((desk) => (
             <button
               key={desk.role}

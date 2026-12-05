@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { people, type Role } from "@/data/cases";
 import { usePortal } from "@/lib/portal-store";
-
-const desks: { role: Role; label: string }[] = [
-  { role: "manager", label: "Manager" },
-  { role: "engineer", label: "Working engineer" },
-  { role: "inspector", label: "Inspection engineer" },
-];
+import { DeskSwitch } from "./frame";
 
 export function SignIn() {
   const signIn = usePortal((state) => state.signIn);
@@ -22,7 +17,10 @@ export function SignIn() {
   }
 
   return (
-    <main className="grid min-h-screen bg-paper lg:grid-cols-2">
+    <main className="relative grid min-h-screen bg-paper lg:grid-cols-2">
+      <div className="absolute right-4 top-4 z-20">
+        <DeskSwitch current={role} onPick={choose} />
+      </div>
       <section className="relative min-h-[42vh] overflow-hidden">
         <img src="/bridge-night.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#071422] via-[#071422]/20 to-[#14558f]/25" />
@@ -66,24 +64,7 @@ export function SignIn() {
             autoComplete="current-password"
             className="mt-1 w-full rounded-lg border border-line bg-card px-3 py-3 text-sm"
           />
-          <fieldset className="mt-4">
-            <legend className="text-sm">Desk</legend>
-            <div className="mt-2 grid gap-2">
-              {desks.map((desk) => (
-                <button
-                  key={desk.role}
-                  type="button"
-                  onClick={() => choose(desk.role)}
-                  className={`h-11 rounded-lg border px-3 text-left text-sm ${
-                    role === desk.role ? "border-brass bg-navy text-on-navy" : "border-line bg-card"
-                  }`}
-                >
-                  {desk.label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <button type="submit" className="mt-6 h-12 w-full rounded-lg bg-brass text-sm font-semibold text-on-brass">
+          <button type="submit" className="mt-8 h-12 w-full rounded-lg bg-brass text-sm font-semibold text-on-brass">
             Sign in
           </button>
         </div>

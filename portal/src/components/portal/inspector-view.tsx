@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Inbox, flagsForFile } from "@/components/inbox";
 import { caseFiles, stageLabel } from "@/data/cases";
 import { rateFeature } from "@/data/bridges";
 import { usePortal } from "@/lib/portal-store";
@@ -53,7 +54,15 @@ export function InspectorView() {
 
   return (
     <div className="space-y-4">
-      <Well heard={paper ? `Paper: ${paper}` : ""} onFile={setPaper} onProject={putInWell} />
+      <Well
+        heard={paper ? `Paper: ${paper}` : ""}
+        onFile={(name) => {
+          setPaper(name);
+          const hit = caseFiles.find((item) => name.toUpperCase().includes(item.file));
+          if (hit) putInWell(hit.id);
+        }}
+        onProject={putInWell}
+      />
       <div className="grid items-start gap-4 xl:grid-cols-[16rem_minmax(0,1fr)_16rem]">
         <aside className="rounded-2xl border border-line bg-card p-4">
           <h2 className="font-serif text-2xl uppercase leading-none">Additional comments</h2>
@@ -84,11 +93,15 @@ export function InspectorView() {
           <FileNote file={file.file} />
           <div className="mt-4 rounded-xl border border-line bg-[#071422] p-4">
             <p className="text-sm text-brass">{file.report.heading}</p>
-            <p className="mt-2 text-sm leading-relaxed">{file.report.body}</p>
-            <p className="mt-3 text-sm leading-relaxed">{file.why}</p>
+            <p className="mt-2 text-sm leading-relaxed">{file.why}</p>
+            <p className="mt-3 text-sm leading-relaxed">{file.report.body}</p>
+            <p className="mt-3 text-sm leading-relaxed">{file.ask}</p>
+            <p className="mt-2 text-sm text-muted">{file.when}</p>
+            <p className="mt-1 text-sm text-muted">{file.crew}</p>
             <p className="mt-3 text-sm text-urgent">{file.report.marked}</p>
           </div>
           {file.rule ? <p className="mt-3 text-sm leading-relaxed text-muted">{file.rule}</p> : null}
+          {paper ? <ReportMatch name={paper} /> : null}
           {state?.statusNote ? (
             <p className="mt-4 rounded-xl border border-brass/40 bg-[#071422] px-3 py-3 text-sm">
               From the working engineer: {state.statusNote}
@@ -174,7 +187,42 @@ export function InspectorView() {
           </div>
         </aside>
       </div>
+      <section className="rounded-2xl border border-line bg-card p-4">
+        <h2 className="font-serif text-2xl uppercase">Flag list</h2>
+        <div className="mt-3">
+          <Inbox embedded />
+        </div>
+      </section>
     </div>
+  );
+}
+
+function ReportMatch({ name }: { name: string }) {
+  const flags = flagsForFile(name);
+  if (!flags.length) return <p className="mt-4 text-sm text-urgent">This report isn't in the batch yet.</p>;
+  const first = flags[0];
+  return (
+    <section className="mt-4 rounded-xl border border-line bg-[#071422] p-4">
+      <p className="text-sm font-semibold">
+        {first.bdept} · {first.town} · {first.inspection_date} · {flags.length} {flags.length === 1 ? "flag" : "flags"}
+      </p>
+      <div className="mt-3 grid gap-3">
+        {flags.map((flag) => (
+          <article key={flag.id}>
+            <p className="text-xs uppercase tracking-wide text-brass">{flag.check}</p>
+            <p className="mt-1 text-sm">{flag.title}</p>
+            <ul className="mt-2 space-y-1">
+              {flag.evidence.map((item, index) => (
+                <li key={`${flag.id}-${index}`} className="text-xs leading-relaxed text-muted">
+                  “{item.quote}” — {item.source}
+                  {item.page ? `, page ${item.page}` : ""}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 

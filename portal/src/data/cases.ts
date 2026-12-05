@@ -319,29 +319,40 @@ export function findCase(id: string) {
   return file;
 }
 
+const WEEK_ORDER = ["footing-washout", "winter-shoring", "two-inspections-disagree", "after-the-flood", "route-43-washout"];
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+function weekLine(id: string, ask: string) {
+  if (id === "footing-washout") return "Critical, and immediate. 316 feet of undermining at the footing. One Berkshires crew places stone before high water.";
+  if (id === "winter-shoring") return "Urgent, but it is sitting in winter hold. Decide this week whether it comes off hold. Do not leave it there without a written reason.";
+  if (id === "two-inspections-disagree") return "Not a repair yet. Two inspections disagree. Send someone back to look, then correct the record before any money moves.";
+  if (id === "after-the-flood") return "The post-flood inspection is already in order. This follows the urgent jobs.";
+  if (id === "route-43-washout") return "Already approved. One visit to measure the stone, then place it. Fit this after the urgent work.";
+  return ask;
+}
+
 export function plainPlan(ids: string[], speech: string) {
-  const chosen = ids.map(findCase);
+  const chosen = ids
+    .map(findCase)
+    .sort((a, b) => WEEK_ORDER.indexOf(a.id) - WEEK_ORDER.indexOf(b.id));
+  const days = chosen.map((item, index) => `${WEEKDAYS[index] ?? "The following week"} — ${item.place}, ${item.street}. ${weekLine(item.id, item.ask)}`);
   const places = new Set(chosen.map((item) => (item.place === "Boston" ? "Boston" : "Berkshires")));
-  const steps = chosen.map((item) => {
-    if (item.id === "two-inspections-disagree") {
-      return `${item.place}, ${item.street}. Do not hire a repair crew. Send an inspector back because the two ratings disagree.`;
-    }
-    if (item.id === "winter-shoring") {
-      return `${item.place}, ${item.street}. Take emergency shoring off winter hold, or write why waiting is safe. The crew on it now does maintenance, not shoring.`;
-    }
-    if (item.id === "footing-washout") {
-      return `${item.place}, ${item.street}. This plan is already on Ruth’s desk. Do not schedule a second crew for it this week.`;
-    }
-    return `${item.place}, ${item.street}. ${item.ask}`;
-  });
-  const conflict =
-    places.size > 1
-      ? "Boston work and Berkshires work cannot share a crew or a mobilization."
-      : "These jobs are in the same part of the state, so one mobilization may cover them. That still needs your say-so.";
-  const heard = speech.trim()
-    ? `You said: “${speech.trim()}”`
-    : "You have not added your own days or budget yet. This draft uses only the records.";
-  return [heard, ...steps, conflict, "Nothing here is a dollar total. Prices on file are per ton or per cubic yard, and the reports did not give those quantities."].join(
-    "\n\n",
-  );
+  const together =
+    chosen.length < 2
+      ? "One job is in the well. That crew's week is this job."
+      : places.size > 1
+        ? "Do not run these on the same day. Boston and the Berkshires need different crews. Do the critical job first. The next one starts the following day."
+        : "Same part of the state, so one crew can take them on consecutive days. Still do the critical job first.";
+  const first = chosen[0];
+  const later =
+    chosen.length > 1
+      ? chosen
+          .slice(1)
+          .map((item) => `${item.place} waits until ${first.place} is underway.`)
+          .join(" ")
+      : "";
+  const heard = speech.trim() ? `You added: “${speech.trim()}”` : "";
+  return [heard, "This week", ...days, together, later, "Nothing here is a dollar total. Prices on file are per ton or per cubic yard, and the reports did not give those quantities."]
+    .filter(Boolean)
+    .join("\n\n");
 }

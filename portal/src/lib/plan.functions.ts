@@ -39,7 +39,7 @@ export const draftPlan = createServerFn({ method: "POST" })
           {
             role: "system",
             content:
-              "You help a bridge working engineer draft a weekly plan for a manager. Use only the facts given. Do not invent dollar totals, quantities, crews, or dates. Write short sentences a non-specialist can read aloud. No codes, no acronyms. Say street and town, not file numbers. Return JSON only: {\"heard\": string, \"steps\": string[], \"conflict\": string, \"ask\": string}.",
+              "You help a bridge working engineer draft a weekly plan for a manager. Use only the facts given. Do not invent dollar totals or quantities. You may lay the jobs across a working week, Monday first for the most serious job, and say which job should wait. Write short sentences a non-specialist can read aloud. No codes, no acronyms. Say street and town, not file numbers. Return JSON only: {\"heard\": string, \"steps\": string[], \"conflict\": string, \"ask\": string}. Each step should start with a weekday.",
           },
           {
             role: "user",
