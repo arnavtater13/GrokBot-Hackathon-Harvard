@@ -2,75 +2,60 @@ import { useState } from "react";
 import { people, type Role } from "@/data/cases";
 import { usePortal } from "@/lib/portal-store";
 
+const desks: { role: Role; label: string }[] = [
+  { role: "manager", label: "Manager" },
+  { role: "engineer", label: "Working engineer" },
+  { role: "inspector", label: "Inspection engineer" },
+];
+
 export function SignIn() {
   const signIn = usePortal((state) => state.signIn);
-  const startOver = usePortal((state) => state.startOver);
   const [role, setRole] = useState<Role>("manager");
-  const [email, setEmail] = useState(people[2].email);
-  const [password, setPassword] = useState("demo");
+  const person = people.find((item) => item.role === role) ?? people[2];
+  const [username, setUsername] = useState(person.email.split("@")[0]);
+  const [password, setPassword] = useState("");
 
   function choose(next: Role) {
-    const person = people.find((item) => item.role === next);
+    const match = people.find((item) => item.role === next);
     setRole(next);
-    if (person) setEmail(person.email);
+    if (match) setUsername(match.email.split("@")[0]);
   }
 
   return (
-    <main className="min-h-screen bg-paper text-ink">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-10 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-16">
-        <section className="min-w-0">
-          <p className="text-sm font-medium text-brass">Presentation sign-in</p>
-          <h1 className="mt-3 font-serif text-4xl text-navy sm:text-5xl">BridgeOps</h1>
-          <p className="mt-4 max-w-md text-lg leading-relaxed">
-            One bridge case moves through three desks. Sign in as the person you want to present.
-          </p>
-          <ol className="mt-8 space-y-3 text-sm leading-relaxed text-muted">
-            <li>1. The inspector checks the report and passes it on.</li>
-            <li>2. The working engineer builds a plan. They can say it out loud.</li>
-            <li>3. The manager sees the ask, the cost, and the crew, then approves, denies, or sets a limit.</li>
-          </ol>
-        </section>
-
-        <form
-          className="min-w-0 rounded-card border border-line bg-card p-5 shadow-sm sm:p-6"
-          onSubmit={(event) => {
-            event.preventDefault();
-            signIn(role);
-          }}
-        >
-          <h2 className="font-serif text-2xl text-navy">Who is at the desk?</h2>
-          <div className="mt-4 grid gap-2">
-            {people.map((person) => {
-              const selected = person.role === role;
-              return (
-                <button
-                  key={person.role}
-                  type="button"
-                  onClick={() => choose(person.role)}
-                  className={`rounded-xl border px-3 py-3 text-left ${
-                    selected ? "border-navy bg-navy text-on-navy" : "border-line bg-paper text-ink"
-                  }`}
-                >
-                  <span className="block text-sm font-semibold">{person.name}</span>
-                  <span className={`mt-0.5 block text-sm ${selected ? "text-on-navy" : "text-muted"}`}>
-                    {person.title}. {person.line}
-                  </span>
-                </button>
-              );
-            })}
+    <main className="grid min-h-screen bg-paper lg:grid-cols-2">
+      <section className="relative min-h-[42vh] overflow-hidden">
+        <img src="/bridge-night.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071422] via-[#071422]/25 to-[#14558f]/30" />
+        <div className="relative flex h-full flex-col justify-between p-6 sm:p-10">
+          <p className="text-xs font-medium tracking-[0.28em] text-brass">MASSDOT</p>
+          <div>
+            <p className="font-serif text-5xl uppercase leading-none text-white sm:text-7xl">Bridge operations</p>
+            <p className="mt-3 max-w-md text-sm text-white/80">Highway division · structures</p>
           </div>
+        </div>
+      </section>
 
-          <label className="mt-5 block text-sm font-medium" htmlFor="email">
-            Email
+      <form
+        className="flex items-center px-6 py-10 sm:px-12"
+        onSubmit={(event) => {
+          event.preventDefault();
+          signIn(role);
+        }}
+      >
+        <div className="w-full max-w-md">
+          <p className="text-xs tracking-[0.22em] text-brass">EMPLOYEE SIGN IN</p>
+          <h1 className="mt-2 font-serif text-5xl uppercase text-ink">Welcome back</h1>
+          <label className="mt-8 block text-sm" htmlFor="username">
+            Username
           </label>
           <input
-            id="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-3 text-sm"
+            id="username"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
             autoComplete="username"
+            className="mt-1 w-full rounded-lg border border-line bg-card px-3 py-3 text-sm"
           />
-          <label className="mt-3 block text-sm font-medium" htmlFor="password">
+          <label className="mt-4 block text-sm" htmlFor="password">
             Password
           </label>
           <input
@@ -78,20 +63,31 @@ export function SignIn() {
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-3 text-sm"
             autoComplete="current-password"
+            className="mt-1 w-full rounded-lg border border-line bg-card px-3 py-3 text-sm"
           />
-          <button type="submit" className="mt-5 h-12 w-full rounded-lg bg-brass px-4 text-sm font-semibold text-on-brass">
-            Enter this desk
+          <fieldset className="mt-4">
+            <legend className="text-sm">Desk</legend>
+            <div className="mt-2 grid gap-2">
+              {desks.map((desk) => (
+                <button
+                  key={desk.role}
+                  type="button"
+                  onClick={() => choose(desk.role)}
+                  className={`h-11 rounded-lg border px-3 text-left text-sm ${
+                    role === desk.role ? "border-brass bg-navy text-on-navy" : "border-line bg-card"
+                  }`}
+                >
+                  {desk.label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <button type="submit" className="mt-6 h-12 w-full rounded-lg bg-brass text-sm font-semibold text-on-brass">
+            Sign in
           </button>
-          <button type="button" onClick={startOver} className="mt-3 h-11 w-full text-sm text-muted">
-            Start the presentation over
-          </button>
-          <p className="mt-2 text-center text-xs leading-relaxed text-muted">
-            Showcase only. Any password works. These are not real agency accounts.
-          </p>
-        </form>
-      </div>
+        </div>
+      </form>
     </main>
   );
 }

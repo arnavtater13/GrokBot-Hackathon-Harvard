@@ -1,5 +1,4 @@
 import { usePortal } from "@/lib/portal-store";
-import { ContractorView } from "./contractor-view";
 import { EngineerView } from "./engineer-view";
 import { Frame } from "./frame";
 import { InspectorView } from "./inspector-view";
@@ -13,7 +12,6 @@ export function Portal() {
       {role === "inspector" ? <InspectorView /> : null}
       {role === "engineer" ? <EngineerView /> : null}
       {role === "manager" ? <ManagerView /> : null}
-      {role === "contractor" ? <ContractorView /> : null}
     </Frame>
   );
 }

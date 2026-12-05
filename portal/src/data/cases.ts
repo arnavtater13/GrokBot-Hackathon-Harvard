@@ -67,6 +67,8 @@ export interface CaseFile {
   place: string;
   street: string;
   file: string;
+  lat: number;
+  lon: number;
   headline: string;
   ask: string;
   why: string;
@@ -84,6 +86,8 @@ export const caseFiles: CaseFile[] = [
     place: "Becket",
     street: "High Street",
     file: "B-03-052",
+    lat: 42.332,
+    lon: -73.085,
     headline: "The ground under a bridge support is washing away. The report called it a small problem.",
     ask: "Treat this as serious and send one Berkshires crew to place stone before high water.",
     why: "The April 2023 report measured 316 feet of undermining at the abutment footing and marked it minor, to be scheduled later. The inspection handbook lists undermining as a severe example. Minor is a different example: light scour only.",
@@ -109,6 +113,8 @@ export const caseFiles: CaseFile[] = [
     place: "Boston",
     street: "Bellevue Street",
     file: "B-16-117",
+    lat: 42.349,
+    lon: -71.134,
     headline: "Two inspections disagree on how bad the supports are.",
     ask: "Do not buy a repair yet. Send someone back to look, and correct the official record before any money moves.",
     why: "On December 3, 2023 a special inspection rated the supports Poor. The routine inspection seven weeks earlier, and the official record, still say Satisfactory.",
@@ -134,6 +140,8 @@ export const caseFiles: CaseFile[] = [
     place: "Boston",
     street: "Canterbury Street",
     file: "B-16-107",
+    lat: 42.291,
+    lon: -71.092,
     headline: "Emergency shoring was ordered, then parked until winter.",
     ask: "Put the shoring back on the active list, or write down why waiting through winter is safe. Use a crew that actually does shoring.",
     why: "Work order opened September 18, 2026 for emergency shoring and a temporary repair. Status is deferred for winter. The crew on it does ordinary bridge maintenance, not emergency shoring.",
@@ -158,6 +166,8 @@ export const caseFiles: CaseFile[] = [
     place: "Ashfield",
     street: "State Route 112",
     file: "A-13-001",
+    lat: 42.526,
+    lon: -72.788,
     headline: "After the July flood, the inspector already wrote this clearly.",
     ask: "Confirm the write-up and pass it on. The flood damage is described. The missing piece is a work order.",
     why: "The August 7, 2026 special inspection says the July 29 flood undermined the west support by up to 2 feet and washed the stone downstream. It is marked critical and immediate. No matching work order was opened in the next six months.",
@@ -182,6 +192,8 @@ export const caseFiles: CaseFile[] = [
     place: "Hancock",
     street: "Route 43",
     file: "H-05-010",
+    lat: 42.566,
+    lon: -73.323,
     headline: "Another footing is undermined, and that report also called it minor.",
     ask: "Place stone at the Route 43 footing after a site measure. One mobilization.",
     why: "The February 2024 report says undermining at the abutment footing and marks it minor. The handbook treats undermining as severe. For this presentation, Elena already corrected it and Ruth already released the job.",
@@ -215,6 +227,7 @@ export interface LiveCase {
   note: string;
   plan: string;
   limit: string;
+  statusNote: string;
   trail: Trail[];
 }
 
@@ -225,6 +238,7 @@ export const opening: Record<string, LiveCase> = {
     note: "I agree this is not minor. The footing is undermined.",
     plan: "One Berkshires crew. Place stone at the High Street footing. Do not fold this into the Boston week.",
     limit: "",
+    statusNote: "",
     trail: [
       { who: "Elena Varga", what: "Corrected the report from minor to serious and passed it on." },
       { who: "James Okonkwo", what: "Sent you a plan. Have a look." },
@@ -236,6 +250,7 @@ export const opening: Record<string, LiveCase> = {
     note: "The special inspection and the official record do not match.",
     plan: "",
     limit: "",
+    statusNote: "",
     trail: [{ who: "Elena Varga", what: "Passed this on. She did not call it a repair." }],
   },
   "winter-shoring": {
@@ -244,6 +259,7 @@ export const opening: Record<string, LiveCase> = {
     note: "",
     plan: "",
     limit: "",
+    statusNote: "Held for winter. Not safe to leave it there without a written reason.",
     trail: [{ who: "The work-order record", what: "Emergency shoring is sitting in winter deferral." }],
   },
   "after-the-flood": {
@@ -252,6 +268,7 @@ export const opening: Record<string, LiveCase> = {
     note: "",
     plan: "",
     limit: "",
+    statusNote: "",
     trail: [],
   },
   "route-43-washout": {
@@ -260,12 +277,41 @@ export const opening: Record<string, LiveCase> = {
     note: "Corrected to serious.",
     plan: "One visit. Measure the stone, then place it.",
     limit: "",
+    statusNote: "Work in progress. Measuring stone on site before it is placed.",
     trail: [
       { who: "Elena Varga", what: "Corrected minor to serious." },
-      { who: "Ruth Adler", what: "Approved and shared the package with Harborline." },
+      { who: "Ruth Adler", what: "Approved the work." },
     ],
   },
 };
+
+export function stageLabel(stage: Stage) {
+  switch (stage) {
+    case "with_inspector":
+      return "With inspection";
+    case "with_engineer":
+      return "With the working engineer";
+    case "with_manager":
+      return "Waiting on a decision";
+    case "needs_changes":
+      return "Returned with a condition";
+    case "approved":
+      return "Approved, work in progress";
+    case "sent_back":
+      return "Denied";
+    case "watching":
+      return "Watching";
+  }
+}
+
+export function progressFor(id: string, stage: Stage) {
+  if (id === "winter-shoring" && stage !== "approved") return { pct: 20, tone: "red" as const };
+  if (stage === "approved") return { pct: 100, tone: "green" as const };
+  if (stage === "sent_back" || stage === "needs_changes") return { pct: 30, tone: "red" as const };
+  if (stage === "with_manager") return { pct: 70, tone: "yellow" as const };
+  if (stage === "with_engineer") return { pct: 45, tone: "yellow" as const };
+  return { pct: 15, tone: "yellow" as const };
+}
 
 export function findCase(id: string) {
   const file = caseFiles.find((item) => item.id === id);

@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f3efe6;
-  --color-card: #fbf8f2;
-  --color-ink: #172033;
-  --color-muted: #5c6570;
-  --color-line: #e3d9cc;
-  --color-navy: #17324d;
-  --color-on-navy: #f4efe6;
-  --color-brass: #8d6840;
-  --color-on-brass: #fff8ee;
-  --color-urgent: #8c2f2c;
-  --color-urgent-bg: #f8ebe6;
-  --color-ok: #1f6b45;
-  --color-ok-bg: #e7f2ea;
+  --color-paper: #071422;
+  --color-card: #102536;
+  --color-ink: #e7eef6;
+  --color-muted: #93a4b8;
+  --color-line: #1e3a52;
+  --color-navy: #14558f;
+  --color-on-navy: #f4f7fb;
+  --color-brass: #f9cf51;
+  --color-on-brass: #1c1604;
+  --color-urgent: #e7b4be;
+  --color-urgent-bg: #3a1520;
+  --color-ok: #8fd0a8;
+  --color-ok-bg: #143326;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces", ui-serif, georgia, serif;
+  --font-serif: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 1rem;
 }
 
@@ -31,4 +31,14 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+@keyframes hole-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hole-ring {
+  animation: hole-spin 14s linear infinite;
 }

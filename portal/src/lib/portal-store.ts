@@ -10,6 +10,7 @@ interface PortalState {
   startOver: () => void;
   setUrgency: (id: string, urgency: Urgency) => void;
   setNote: (id: string, note: string) => void;
+  setStatusNote: (id: string, statusNote: string) => void;
   passToEngineer: (id: string) => void;
   savePlan: (id: string, plan: string) => void;
   passToManager: (ids: string[]) => void;
@@ -40,6 +41,11 @@ export const usePortal = create<PortalState>()(
         const current = get().live[id];
         if (!current) return;
         set({ live: { ...get().live, [id]: { ...current, note } } });
+      },
+      setStatusNote: (id, statusNote) => {
+        const current = get().live[id];
+        if (!current) return;
+        set({ live: { ...get().live, [id]: { ...current, statusNote } } });
       },
       passToEngineer: (id) => {
         const current = get().live[id];
