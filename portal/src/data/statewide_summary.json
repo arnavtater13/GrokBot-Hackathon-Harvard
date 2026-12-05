@@ -1,0 +1,268 @@
+{
+  "bridges_scanned": 5311,
+  "flags_by_type": {
+    "SCOUR_CRITICAL": 121,
+    "POOR_CURRENT_RATING": 485
+  },
+  "top_20": [
+    {
+      "structure_number": "M2701115RMUNNBI",
+      "facility": "'HWY   HOSPITAL RD'",
+      "location": "'JUST E OF STATE AVE'",
+      "lowest_rating": 2,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 2",
+        "scour critical 3"
+      ],
+      "score": 95.0
+    },
+    {
+      "structure_number": "D120261XXDOTNBI",
+      "facility": "'ST131 STHBRDGE ST'",
+      "location": "'0.4 MI N OF THOM. CT. T.L'",
+      "lowest_rating": 3,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 3",
+        "scour critical 3"
+      ],
+      "score": 85.0
+    },
+    {
+      "structure_number": "H120402WLDOTNBI",
+      "facility": "'I 495 NB'",
+      "location": "'AT METHUEN TOWN LINE'",
+      "lowest_rating": 3,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 3",
+        "scour critical 3"
+      ],
+      "score": 85.0
+    },
+    {
+      "structure_number": "I010052PNMUNNBI",
+      "facility": "'HWY   COUNTY ST'",
+      "location": "'.48 KM S OF CENTRAL ST'",
+      "lowest_rating": 3,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 3",
+        "scour critical 3"
+      ],
+      "score": 85.0
+    },
+    {
+      "structure_number": "N190460MRMUNNBI",
+      "facility": "'HWY   MAIN ST LEED'",
+      "location": "'200 N OF ARCH ST'",
+      "lowest_rating": 3,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 3",
+        "scour critical 3"
+      ],
+      "score": 85.0
+    },
+    {
+      "structure_number": "R040013N6DOTNBI",
+      "facility": "'US 44 WINTHROP ST'",
+      "location": "'1.7 MI NE SEEKONK T.L.'",
+      "lowest_rating": 3,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 3",
+        "scour critical 3"
+      ],
+      "score": 85.0
+    },
+    {
+      "structure_number": "S29011265MUNNBI",
+      "facility": "'HWY   BOX MILL RD'",
+      "location": "'60M N OF BRKSD AVE'",
+      "lowest_rating": 3,
+      "scour": 2,
+      "adt": 0,
+      "reasons": [
+        "poor rating 3",
+        "scour critical 2"
+      ],
+      "score": 85.0
+    },
+    {
+      "structure_number": "T010243LYMUNNBI",
+      "facility": "'HWY   SCADDING ST'",
+      "location": "'.2 MI S OF FIELD ST'",
+      "lowest_rating": 3,
+      "scour": 2,
+      "adt": 0,
+      "reasons": [
+        "poor rating 3",
+        "scour critical 2"
+      ],
+      "score": 85.0
+    },
+    {
+      "structure_number": "W360110FEMUNNBI",
+      "facility": "'HWY   BRIDGE ST'",
+      "location": "'200 S OF RTE 9'",
+      "lowest_rating": 3,
+      "scour": 2,
+      "adt": 0,
+      "reasons": [
+        "poor rating 3",
+        "scour critical 2"
+      ],
+      "score": 85.0
+    },
+    {
+      "structure_number": "N0301229LDOT634",
+      "facility": "'HWY   BODEN LN'",
+      "location": "'0.1 MI N OF RT 135'",
+      "lowest_rating": 1,
+      "scour": null,
+      "adt": 0,
+      "reasons": [
+        "poor rating 1"
+      ],
+      "score": 80.0
+    },
+    {
+      "structure_number": "N190680RCMUNNBI",
+      "facility": "'HWY   OLD SPFLD RD'",
+      "location": "'1 M N OF EAST ST'",
+      "lowest_rating": 1,
+      "scour": null,
+      "adt": 0,
+      "reasons": [
+        "poor rating 1"
+      ],
+      "score": 80.0
+    },
+    {
+      "structure_number": "A090222V0DOTNBI",
+      "facility": "'I  93'",
+      "location": "'AT MERRIMAC RIVER'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    },
+    {
+      "structure_number": "B030250BDDOTNBI",
+      "facility": "'ST  8 S WSHGTN ST'",
+      "location": "'0.1 MI N OF MAIN ST'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    },
+    {
+      "structure_number": "B130011EAMUNNBI",
+      "facility": "'HWY   BRIDGE ST'",
+      "location": "'.2 MI. S. OF ST-122'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    },
+    {
+      "structure_number": "D10005367DOTNBI",
+      "facility": "'HWY   CHESTNUT ST'",
+      "location": "'0.16 KM N OF DEDHAM ST'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    },
+    {
+      "structure_number": "H1200730YDOTNBI",
+      "facility": "'ST125 BRIDGE ST'",
+      "location": "'.3 MI E HAVERHILL CENTER'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    },
+    {
+      "structure_number": "H21020131DOTNBI",
+      "facility": "'ST141 APPLETON ST'",
+      "location": "'200 N OF BIGELOW ST'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    },
+    {
+      "structure_number": "L040072YKDOTNBI",
+      "facility": "'ST 28 BROADWAY'",
+      "location": "'1.1 MI N MERRIMAC RIVER'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    },
+    {
+      "structure_number": "L040352X6DOTNBI",
+      "facility": "'I 495 & ACCESS RPS'",
+      "location": "'AT MERRIMAC RIVER'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    },
+    {
+      "structure_number": "M0500145EDOTNBI",
+      "facility": "'US  6 WAREHAM ROAD'",
+      "location": "'AT WAREHAM MARION TL'",
+      "lowest_rating": 4,
+      "scour": 3,
+      "adt": 0,
+      "reasons": [
+        "poor rating 4",
+        "scour critical 3"
+      ],
+      "score": 75.0
+    }
+  ],
+  "note": "History-based checks (FAST_DETERIORATION) require multi-year ratings and were limited to the 200 bridges already in derived_rating_history. Current-condition flags above cover all 5,311 MA bridges from the 2025 NBI extract."
+}

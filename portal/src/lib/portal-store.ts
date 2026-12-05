@@ -44,16 +44,19 @@ export const usePortal = create<PortalState>()(
       passToEngineer: (id) => {
         const current = get().live[id];
         if (!current) return;
+        const note = current.note.trim();
+        const trail = [...current.trail];
+        if (note && !trail.some((item) => item.what === note)) {
+          trail.push({ who: "Elena Varga", what: note });
+        }
+        trail.push({ who: "Elena Varga", what: "Passed this to the working engineer." });
         set({
           live: {
             ...get().live,
             [id]: {
               ...current,
               stage: "with_engineer",
-              trail: [
-                ...current.trail,
-                { who: "Elena Varga", what: "Passed this to the working engineer." },
-              ],
+              trail,
             },
           },
         });

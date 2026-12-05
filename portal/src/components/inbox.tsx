@@ -7,7 +7,7 @@ type Evidence = {
   source: string;
   quote: string;
   page: number | null;
-  detail: string;
+  detail?: string;
 };
 
 type Flag = {
@@ -25,12 +25,15 @@ type Flag = {
   summary: string;
   suggested_action: string;
   bid_item: string;
-  bid_price: string;
+  bid_price: string | number;
   bid_source: string;
   suggested_crew: string;
   district: string;
   status: string;
   evidence: Evidence[];
+  estimate_low: number | null;
+  estimate_high: number | null;
+  estimate_note: string;
 };
 
 type Decision = "approved" | "dismissed" | "reinspect";
@@ -45,6 +48,7 @@ const CHECKS: { id: string; label: string }[] = [
   { id: "ASAP_NO_WORK_ORDER", label: "No work order" },
   { id: "FLOOD_NO_FOLLOWUP", label: "Flood" },
   { id: "DEFERRED_URGENT", label: "Deferred urgent" },
+  { id: "FAST_DETERIORATION", label: "Getting worse" },
 ];
 
 const CHECK_LABEL: Record<string, string> = {
@@ -53,12 +57,15 @@ const CHECK_LABEL: Record<string, string> = {
   ASAP_NO_WORK_ORDER: "No work order",
   FLOOD_NO_FOLLOWUP: "Flood, no follow-up",
   DEFERRED_URGENT: "Deferred urgent",
+  FAST_DETERIORATION: "Getting worse",
 };
 
 const EVIDENCE_LABEL: Record<string, string> = {
   report_quote: "Report",
   handbook_rule: "Handbook",
-  nbi_rating: "NBI rating",
+  nbi_rating: "Official rating",
+  data_row: "Record",
+  handbook: "Handbook",
   work_order: "Work order",
   storm_event: "NOAA storm",
 };
@@ -69,11 +76,15 @@ const EXAMPLES = [
   { id: "winter", label: "Winter-deferred shoring", bdept: "B-16-107", check: "DEFERRED_URGENT" },
 ];
 
+function dollars(value: number) {
+  return value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+}
+
 function findExample(example: (typeof EXAMPLES)[number]) {
   return FLAGS.find((flag) => flag.bdept === example.bdept && flag.check === example.check) ?? FLAGS[0];
 }
 
-export function Inbox() {
+export function Inbox({ embedded = false }: { embedded?: boolean }) {
   const [filter, setFilter] = useState("ALL");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(FLAGS[0]?.id ?? "");
@@ -164,14 +175,15 @@ export function Inbox() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-paper text-ink">
+    <div className={embedded ? "min-w-0" : "min-h-screen overflow-x-hidden bg-paper text-ink"}>
+      {embedded ? null : (
       <header className="border-b border-line px-4 py-5 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">MassDOT bridges · QC inbox</p>
             <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight sm:text-4xl">BridgeOps</h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-              61 simulated reports checked. The agent only proposes. A person approves, dismisses, or sends it back.
+              {FLAGS.length} flags from the reports. The agent only proposes. A person approves, dismisses, or sends it back.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -191,8 +203,9 @@ export function Inbox() {
           </div>
         </div>
       </header>
+      )}
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-5 sm:px-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+      <div className={embedded ? "grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]" : "mx-auto grid max-w-6xl gap-6 px-4 py-5 sm:px-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]"}>
         <section className="min-w-0">
           <div className="mb-3 flex flex-wrap gap-2">
             {EXAMPLES.map((example) => (
@@ -284,13 +297,6 @@ export function Inbox() {
           </p>
           <p className="mt-4 break-words text-sm leading-relaxed">{selected.summary}</p>
 
-          {selected.bdept === "A-13-001" ? (
-            <p className="mt-4 border-l-2 border-ink pl-3 text-sm leading-relaxed text-muted">
-              Flood follow-up exists: special inspection on Aug 7, 2026. This bridge is not in the flood queue.
-              The rating clash with NBI is a separate flag.
-            </p>
-          ) : null}
-
           <h3 className="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-muted">Evidence</h3>
           <ul className="mt-3 space-y-3">
             {selected.evidence.map((item, index) => (
@@ -309,12 +315,16 @@ export function Inbox() {
             <div className="mt-6 border-t border-line pt-4">
               <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">If you approve</h3>
               <p className="mt-2 text-sm leading-relaxed">{selected.suggested_action}</p>
-              {selected.bid_item ? (
-                <p className="mt-2 text-sm">
-                  <span className="font-medium">{selected.bid_price}</span>
-                  <span className="break-words text-muted"> · {selected.bid_item}</span>
-                </p>
-              ) : null}
+              <p className="mt-3 text-sm leading-relaxed">
+                {typeof selected.estimate_low === "number" && typeof selected.estimate_high === "number" ? (
+                  <span className="font-medium">
+                    {dollars(selected.estimate_low)} – {dollars(selected.estimate_high)}.{" "}
+                  </span>
+                ) : (
+                  <span className="font-medium">No dollar total. </span>
+                )}
+                {selected.estimate_note}
+              </p>
               {selected.bid_source ? <p className="mt-1 text-xs text-muted">Price from {selected.bid_source}</p> : null}
               {selected.suggested_crew ? (
                 <p className="mt-1 text-sm">
@@ -355,6 +365,6 @@ export function Inbox() {
           </div>
         </article>
       </div>
-    </main>
+    </div>
   );
 }

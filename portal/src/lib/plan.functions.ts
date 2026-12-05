@@ -1,4 +1,20 @@
+import { existsSync, readFileSync } from "node:fs";
 import { createServerFn } from "@tanstack/react-start";
+
+const MODEL = "grok-4.5";
+
+function apiKey() {
+  const fromProcess = process.env.XAI_API_KEY?.trim();
+  if (fromProcess) return fromProcess;
+  const path = `${process.cwd()}/.env`;
+  if (!existsSync(path)) return "";
+  for (const line of readFileSync(path, "utf8").split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#") || !trimmed.startsWith("XAI_API_KEY=")) continue;
+    return trimmed.slice("XAI_API_KEY=".length).trim().replace(/^["']|["']$/g, "");
+  }
+  return "";
+}
 
 export const draftPlan = createServerFn({ method: "POST" })
   .validator((input: { speech: string; facts: string }) => ({
@@ -6,17 +22,17 @@ export const draftPlan = createServerFn({ method: "POST" })
     facts: input.facts.slice(0, 6000),
   }))
   .handler(async ({ data }) => {
-    const apiKey = process.env.XAI_API_KEY;
-    if (!apiKey) return { ok: false as const, error: "The planner is not available right now." };
+    const apiKeyValue = apiKey();
+    if (!apiKeyValue) return { ok: false as const, error: "The planner is not available right now." };
 
     const res = await fetch("https://api.x.ai/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${apiKeyValue}`,
       },
       body: JSON.stringify({
-        model: "grok-4.5",
+        model: MODEL,
         max_tokens: 700,
         temperature: 0.2,
         messages: [

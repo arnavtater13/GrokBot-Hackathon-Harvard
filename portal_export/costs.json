@@ -1,0 +1,43 @@
+{
+  "by_district": {
+    "06": {
+      "estimate_low": 104980.0,
+      "estimate_high": 168185.0,
+      "flags_with_estimate": 5
+    },
+    "01": {
+      "estimate_low": 337110.0,
+      "estimate_high": 561538.5,
+      "flags_with_estimate": 9
+    },
+    "04": {
+      "estimate_low": 70000.0,
+      "estimate_high": 119966.0,
+      "flags_with_estimate": 1
+    }
+  },
+  "by_urgency": {
+    "Schedule": {
+      "estimate_low": 35385.0,
+      "estimate_high": 40743.5,
+      "flags_with_estimate": 3
+    },
+    "Immediate": {
+      "estimate_low": 147500.0,
+      "estimate_high": 252785.5,
+      "flags_with_estimate": 3
+    },
+    "ASAP": {
+      "estimate_low": 221705.0,
+      "estimate_high": 371927.0,
+      "flags_with_estimate": 6
+    },
+    "Prioritize": {
+      "estimate_low": 107500.0,
+      "estimate_high": 184233.5,
+      "flags_with_estimate": 3
+    }
+  },
+  "flags_with_no_estimate": 229,
+  "total_flags": 244
+}

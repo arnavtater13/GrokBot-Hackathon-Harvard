@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Inbox } from "@/components/inbox";
 import { caseFiles, type Urgency } from "@/data/cases";
 import { usePortal } from "@/lib/portal-store";
 import { FileNote, TrailList } from "./frame";
@@ -16,10 +17,35 @@ export function InspectorView() {
   const passToEngineer = usePortal((state) => state.passToEngineer);
   const waiting = caseFiles.filter((item) => live[item.id]?.stage === "with_inspector");
   const [openId, setOpenId] = useState(waiting[0]?.id ?? "after-the-flood");
+  const [tab, setTab] = useState<"reports" | "flags">("reports");
   const file = caseFiles.find((item) => item.id === openId) ?? caseFiles[0];
   const state = live[file.id];
 
   return (
+    <div>
+      <div className="mb-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setTab("reports")}
+          className={`h-11 rounded-full border px-4 text-sm ${
+            tab === "reports" ? "border-navy bg-navy text-on-navy" : "border-line bg-paper"
+          }`}
+        >
+          Reports
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("flags")}
+          className={`h-11 rounded-full border px-4 text-sm ${
+            tab === "flags" ? "border-navy bg-navy text-on-navy" : "border-line bg-paper"
+          }`}
+        >
+          All flags
+        </button>
+      </div>
+      {tab === "flags" ? (
+        <Inbox embedded />
+      ) : (
     <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
       <aside className="min-w-0">
         <h2 className="font-serif text-2xl text-navy">Reports to check</h2>
@@ -110,6 +136,8 @@ export function InspectorView() {
         )}
         <TrailList items={state?.trail ?? []} />
       </article>
+    </div>
+      )}
     </div>
   );
 }

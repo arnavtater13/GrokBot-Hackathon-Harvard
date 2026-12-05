@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { caseFiles, findCase, plainPlan } from "@/data/cases";
 import { draftPlan, readPlan } from "@/lib/plan.functions";
 import { usePortal } from "@/lib/portal-store";
-import { FileNote } from "./frame";
+import { FileNote, TrailList, caseTrail } from "./frame";
 
 interface Heard {
   heard: string;
@@ -26,6 +26,7 @@ export function EngineerView() {
   const [listening, setListening] = useState(false);
   const [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState<Heard | null>(null);
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
   const facts = useMemo(() => {
@@ -83,6 +84,7 @@ export function EngineerView() {
     if (!picked.length) return;
     setBusy(true);
     setError("");
+    setSent(false);
     try {
       const result = await draftPlan({ data: { speech, facts } });
       if (!result.ok) {
@@ -189,11 +191,15 @@ export function EngineerView() {
             {draft.ask ? <p className="mt-3 text-sm leading-relaxed">{draft.ask}</p> : null}
             <button
               type="button"
-              onClick={() => passToManager(picked)}
+              onClick={() => {
+                passToManager(picked);
+                setSent(true);
+              }}
               className="mt-5 h-12 rounded-lg bg-brass px-4 text-sm font-semibold text-on-brass"
             >
               Send this plan to Ruth
             </button>
+            {sent ? <p className="mt-3 text-sm font-medium text-ok">Sent ✓</p> : null}
           </article>
         ) : null}
 
@@ -210,6 +216,7 @@ export function EngineerView() {
                 {state?.limit ? (
                   <p className="mt-2 text-sm text-urgent">Ruth’s limit: {state.limit}</p>
                 ) : null}
+                <TrailList items={caseTrail(state)} />
                 <p className="mt-2 text-sm">
                   {file.money[0]?.what}: {file.money[0]?.price}. {file.money[0]?.missing}
                 </p>

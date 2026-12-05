@@ -31,6 +31,13 @@ export function FileNote({ file }: { file: string }) {
   return <p className="text-xs text-muted">Bridge file {file}, if someone asks for the record.</p>;
 }
 
+export function caseTrail(state: { note: string; trail: { who: string; what: string }[] } | undefined) {
+  if (!state) return [];
+  const note = state.note.trim();
+  if (!note || state.trail.some((item) => item.what === note)) return state.trail;
+  return [{ who: "Elena Varga", what: note }, ...state.trail];
+}
+
 export function TrailList({ items }: { items: { who: string; what: string }[] }) {
   if (!items.length) return null;
   return (

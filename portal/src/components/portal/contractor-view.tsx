@@ -1,6 +1,13 @@
-import { caseFiles } from "@/data/cases";
+import { caseFiles, type CaseFile } from "@/data/cases";
 import { usePortal } from "@/lib/portal-store";
 import { FileNote } from "./frame";
+
+function releasedSeverity(item: CaseFile) {
+  if (item.report.marked.toLowerCase().includes("minor")) {
+    return "Serious. The report’s “minor” was corrected before this was released.";
+  }
+  return item.report.marked;
+}
 
 export function ContractorView() {
   const live = usePortal((state) => state.live);
@@ -24,7 +31,7 @@ export function ContractorView() {
               </p>
               <h3 className="mt-2 font-serif text-2xl text-navy">{item.ask}</h3>
               <p className="mt-3 text-sm leading-relaxed">{item.report.body}</p>
-              <p className="mt-2 text-sm text-muted">{item.report.marked}</p>
+              <p className="mt-2 text-sm">{releasedSeverity(item)}</p>
               <p className="mt-4 text-sm leading-relaxed">
                 {item.money[0]?.what}: {item.money[0]?.price}. {item.money[0]?.missing}
               </p>
