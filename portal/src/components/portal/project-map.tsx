@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { caseFiles, type CaseFile } from "@/data/cases";
+import { jobById, jobs, storyNumber, type BridgeJob } from "@/data/bridges";
 
 const COAST: [number, number][] = [
   [-73.5, 42.08],
@@ -44,21 +44,35 @@ function pathFrom(points: [number, number][]) {
     .join(" ");
 }
 
+const coast = pathFrom(COAST);
+const pike = pathFrom([
+  [-73.45, 42.16],
+  [-72.6, 42.2],
+  [-71.8, 42.28],
+  [-71.1, 42.35],
+]);
+
 export function ProjectMap({
   selectedId,
   onSelect,
   compact = false,
+  backdrop = false,
 }: {
-  selectedId: string;
-  onSelect: (id: string) => void;
+  selectedId?: string;
+  onSelect?: (id: string) => void;
   compact?: boolean;
+  backdrop?: boolean;
 }) {
-  const selected = caseFiles.find((item) => item.id === selectedId) ?? caseFiles[0];
+  const selected = selectedId ? jobById(selectedId) : null;
   const [box, setBox] = useState({ x: 0, y: 0, w: BOX.w, h: BOX.h });
 
   useEffect(() => {
+    if (!selected || backdrop) {
+      setBox({ x: 0, y: 0, w: BOX.w, h: BOX.h });
+      return;
+    }
     const spot = xy(selected.lon, selected.lat);
-    const w = compact ? 520 : 380;
+    const w = compact ? 460 : 340;
     const h = w * (BOX.h / BOX.w);
     setBox({
       x: Math.max(0, Math.min(BOX.w - w, spot.x - w / 2)),
@@ -66,11 +80,12 @@ export function ProjectMap({
       w,
       h,
     });
-  }, [selected.lat, selected.lon, compact]);
+  }, [selected, compact, backdrop]);
 
   function zoom(dir: number) {
+    if (backdrop) return;
     setBox((current) => {
-      const nextW = Math.min(BOX.w, Math.max(220, current.w * (dir > 0 ? 0.72 : 1.28)));
+      const nextW = Math.min(BOX.w, Math.max(180, current.w * (dir > 0 ? 0.72 : 1.28)));
       const nextH = nextW * (BOX.h / BOX.w);
       const cx = current.x + current.w / 2;
       const cy = current.y + current.h / 2;
@@ -83,68 +98,84 @@ export function ProjectMap({
     });
   }
 
-  const coast = pathFrom(COAST);
-  const pike = pathFrom([
-    [-73.45, 42.16],
-    [-72.6, 42.2],
-    [-71.8, 42.28],
-    [-71.1, 42.35],
-  ]);
-
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line bg-[#06101a]">
+    <div className={`relative overflow-hidden ${backdrop ? "h-full w-full" : "rounded-2xl border border-[#1d4e73] bg-[#041018]"}`}>
       <svg
         viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
-        className={compact ? "h-56 w-full" : "h-[28rem] w-full"}
+        className={backdrop ? "h-full w-full" : compact ? "h-44 w-full" : "h-full min-h-72 w-full"}
         role="img"
-        aria-label="Massachusetts bridge projects"
-        onWheel={(event) => {
-          event.preventDefault();
-          zoom(event.deltaY > 0 ? -1 : 1);
-        }}
+        aria-label="Massachusetts bridges on file"
       >
-        <rect x="0" y="0" width={BOX.w} height={BOX.h} fill="#071726" />
-        <path d={coast} fill="#12324d" stroke="#1d6aa8" strokeWidth="3" />
-        <path d={pike} fill="none" stroke="#f9cf51" strokeOpacity="0.35" strokeWidth="3" />
-        {caseFiles.map((item, index) => (
-          <Pin key={item.id} item={item} index={index} active={item.id === selected.id} onSelect={onSelect} />
+        <defs>
+          <radialGradient id="bay" cx="70%" cy="55%" r="55%">
+            <stop offset="0%" stopColor="#1a6cb5" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#041018" stopOpacity="0" />
+          </radialGradient>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#14558f" strokeOpacity="0.25" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width={BOX.w} height={BOX.h} fill="#071422" />
+        <rect x="0" y="0" width={BOX.w} height={BOX.h} fill="url(#grid)" />
+        <rect x="0" y="0" width={BOX.w} height={BOX.h} fill="url(#bay)" />
+        <path d={coast} fill="#0c2c46" stroke="#3ec2ff" strokeWidth="2.5" pointerEvents="none" />
+        <path d={pike} fill="none" stroke="#f9cf51" strokeOpacity="0.28" strokeWidth="2" pointerEvents="none" />
+        {jobs.map((item) => (
+          <Pin key={item.bdept} item={item} active={item.id === selected?.id} onSelect={backdrop ? undefined : onSelect} />
         ))}
       </svg>
-      <div className="absolute right-3 top-3 flex flex-col gap-2">
-        <button type="button" onClick={() => zoom(1)} className="h-9 w-9 rounded-lg bg-card text-lg text-ink">
-          +
-        </button>
-        <button type="button" onClick={() => zoom(-1)} className="h-9 w-9 rounded-lg bg-card text-lg text-ink">
-          −
-        </button>
-      </div>
-      <p className="absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.2em] text-muted">
-        Massachusetts · jobs on this desk are marked
-      </p>
+      {backdrop ? null : (
+        <>
+          <div className="absolute right-3 top-3 flex flex-col gap-2">
+            <button type="button" onClick={() => zoom(1)} className="h-8 w-8 rounded-md border border-[#1d4e73] bg-[#071422]/80 text-lg text-ink">
+              +
+            </button>
+            <button type="button" onClick={() => zoom(-1)} className="h-8 w-8 rounded-md border border-[#1d4e73] bg-[#071422]/80 text-lg text-ink">
+              −
+            </button>
+          </div>
+          <p className="pointer-events-none absolute bottom-2 left-3 text-[10px] uppercase tracking-[0.22em] text-[#9fd4ff]">
+            {jobs.length} bridges on the Massachusetts file
+          </p>
+        </>
+      )}
     </div>
   );
 }
 
-function Pin({
-  item,
-  index,
-  active,
-  onSelect,
-}: {
-  item: CaseFile;
-  index: number;
-  active: boolean;
-  onSelect: (id: string) => void;
-}) {
+function Pin({ item, active, onSelect }: { item: BridgeJob; active: boolean; onSelect?: (id: string) => void }) {
   const spot = xy(item.lon, item.lat);
+  const number = storyNumber(item.id);
+  const hot = item.rating <= 3;
   return (
-    <g onClick={() => onSelect(item.id)} className="cursor-pointer">
-      <circle cx={spot.x} cy={spot.y} r={active ? 18 : 12} fill={active ? "#f9cf51" : "#14558f"} stroke="#f4f7fb" strokeWidth="2" />
-      <text x={spot.x} y={spot.y + 4} textAnchor="middle" fontSize="12" fill={active ? "#1c1604" : "#f4f7fb"} fontFamily="Barlow Condensed, sans-serif">
-        {index + 1}
-      </text>
+    <g
+      onClick={onSelect ? () => onSelect(item.id) : undefined}
+      className={onSelect ? "cursor-pointer" : ""}
+      pointerEvents={onSelect ? "auto" : "none"}
+    >
+      <circle
+        cx={spot.x}
+        cy={spot.y}
+        r={active ? 16 : number ? 9 : 4.5}
+        fill={active ? "#f9cf51" : hot ? "#ff5d73" : "#3ec2ff"}
+        stroke={active ? "#fff8df" : "#071422"}
+        strokeWidth={active ? 2 : 1}
+      />
+      {number ? (
+        <text
+          x={spot.x}
+          y={spot.y + 4}
+          textAnchor="middle"
+          fontSize="11"
+          fill={active ? "#1c1604" : "#f4f7fb"}
+          fontFamily="Barlow Condensed, sans-serif"
+          pointerEvents="none"
+        >
+          {number}
+        </text>
+      ) : null}
       {active ? (
-        <text x={spot.x + 22} y={spot.y + 4} fontSize="16" fill="#f4f7fb" fontFamily="Barlow Condensed, sans-serif">
+        <text x={spot.x + 20} y={spot.y + 4} fontSize="15" fill="#f4f7fb" fontFamily="Barlow Condensed, sans-serif" pointerEvents="none">
           {item.place}
         </text>
       ) : null}

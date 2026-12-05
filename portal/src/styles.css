@@ -39,6 +39,17 @@
   }
 }
 
+@keyframes well-pulse {
+  50% {
+    transform: scale(1.04);
+    opacity: 0.85;
+  }
+}
+
 .hole-ring {
-  animation: hole-spin 14s linear infinite;
+  animation: hole-spin 18s linear infinite;
+}
+
+.well-live {
+  animation: well-pulse 1.4s ease-in-out infinite;
 }

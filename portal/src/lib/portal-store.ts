@@ -21,16 +21,22 @@ function cloneOpening() {
   return structuredClone(opening);
 }
 
+let choseDesk = false;
+
 export const usePortal = create<PortalState>()(
   persist(
     (set, get) => ({
       person: null,
       live: cloneOpening(),
       signIn: (role) => {
+        choseDesk = true;
         const person = people.find((item) => item.role === role) ?? null;
         set({ person });
       },
-      signOut: () => set({ person: null }),
+      signOut: () => {
+        choseDesk = true;
+        set({ person: null });
+      },
       startOver: () => set({ person: null, live: cloneOpening() }),
       setUrgency: (id, urgency) => {
         const current = get().live[id];
@@ -138,6 +144,14 @@ export const usePortal = create<PortalState>()(
         });
       },
     }),
-    { name: "bridgeops-desks", version: 1 },
+    { name: "bridgeops-desks", version: 1, merge: (persisted, current) => {
+      const saved = (persisted ?? {}) as Partial<PortalState>;
+      return {
+        ...current,
+        ...saved,
+        live: saved.live ?? current.live,
+        person: choseDesk ? current.person : (saved.person ?? null),
+      };
+    } },
   ),
 );
