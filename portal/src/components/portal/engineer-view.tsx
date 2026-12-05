@@ -24,20 +24,21 @@ export function EngineerView() {
     const stage = live[item.id]?.stage;
     return stage === "with_engineer" || stage === "needs_changes";
   });
-  const [well, setWell] = useState<string[]>(incoming.map((item) => item.id));
+  const [well, setWell] = useState<string[]>(["after-the-flood"]);
   const [speech, setSpeech] = useState("");
   const [planText, setPlanText] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
-  const [focus, setFocus] = useState(incoming[0]?.id ?? caseFiles[0].id);
+  const [focus, setFocus] = useState("after-the-flood");
   const [extra, setExtra] = useState<Record<string, string>>({});
   const look = useQuickLook();
   const focused = findCase(focus);
   const focusedLive = live[focus];
 
   useEffect(() => {
-    if (incoming.length === 0) return;
-    setWell((current) => (current.length === 0 ? incoming.map((item) => item.id) : current));
+    const ashfield = incoming.find((item) => item.id === "after-the-flood");
+    if (!ashfield) return;
+    setWell((current) => (current.includes("after-the-flood") ? current : ["after-the-flood", ...current]));
   }, [incoming]);
 
   const facts = useMemo(() => {

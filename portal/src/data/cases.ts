@@ -245,7 +245,7 @@ export const opening: Record<string, LiveCase> = {
     ],
   },
   "two-inspections-disagree": {
-    stage: "with_engineer",
+    stage: "watching",
     urgency: "soon",
     note: "The special inspection and the official record do not match.",
     plan: "",
@@ -254,7 +254,7 @@ export const opening: Record<string, LiveCase> = {
     trail: [{ who: "Elena Varga", what: "Passed this on. She did not call it a repair." }],
   },
   "winter-shoring": {
-    stage: "with_engineer",
+    stage: "watching",
     urgency: "soon",
     note: "",
     plan: "",
@@ -263,13 +263,13 @@ export const opening: Record<string, LiveCase> = {
     trail: [{ who: "The work-order record", what: "Emergency shoring is sitting in winter deferral." }],
   },
   "after-the-flood": {
-    stage: "with_inspector",
+    stage: "with_engineer",
     urgency: "soon",
-    note: "",
+    note: "The July flood undermined the west support by up to 2 feet and washed the stone downstream. It is marked critical and immediate. No work order was opened. Please plan one Berkshires crew.",
     plan: "",
     limit: "",
     statusNote: "",
-    trail: [],
+    trail: [{ who: "Elena Varga", what: "Passed the Ashfield flood inspection to the working engineer." }],
   },
   "route-43-washout": {
     stage: "approved",

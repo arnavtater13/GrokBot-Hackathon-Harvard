@@ -144,27 +144,12 @@ export const usePortal = create<PortalState>()(
         });
       },
     }),
-    { name: "bridgeops-desks", version: 1, merge: (persisted, current) => {
+    { name: "bridgeops-desks", version: 2, merge: (persisted, current) => {
       const saved = (persisted ?? {}) as Partial<PortalState>;
-      const savedLive = saved.live ?? {};
-      const live = { ...current.live };
-      for (const [id, item] of Object.entries(savedLive)) {
-        const base = current.live[id];
-        if (!base) {
-          live[id] = item;
-          continue;
-        }
-        if (base.stage === "with_engineer") {
-          live[id] = { ...base };
-          continue;
-        }
-        live[id] = { ...item, plan: base.plan };
-      }
       return {
         ...current,
-        ...saved,
-        live,
         person: choseDesk ? current.person : (saved.person ?? null),
+        live: cloneOpening(),
       };
     } },
   ),
