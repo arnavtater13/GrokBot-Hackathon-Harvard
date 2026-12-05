@@ -323,11 +323,21 @@ const WEEK_ORDER = ["footing-washout", "winter-shoring", "two-inspections-disagr
 const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
 function weekLine(id: string, ask: string) {
-  if (id === "footing-washout") return "Critical, and immediate. 316 feet of undermining at the footing. One Berkshires crew places stone before high water.";
-  if (id === "winter-shoring") return "Urgent, but it is sitting in winter hold. Decide this week whether it comes off hold. Do not leave it there without a written reason.";
-  if (id === "two-inspections-disagree") return "Not a repair yet. Two inspections disagree. Send someone back to look, then correct the record before any money moves.";
-  if (id === "after-the-flood") return "The post-flood inspection is already in order. This follows the urgent jobs.";
-  if (id === "route-43-washout") return "Already approved. One visit to measure the stone, then place it. Fit this after the urgent work.";
+  if (id === "footing-washout") {
+    return "Critical, and immediate. The April 2023 report measured 316 feet of undermining at the High Street footing and called it minor. The handbook treats undermining as severe. Delegate this to one Berkshires crew to place stone before high water. Do not send the Boston crew.";
+  }
+  if (id === "winter-shoring") {
+    return "Emergency shoring on Canterbury Street was opened, then parked for winter, and the crew on it does maintenance, not shoring. Delegate it to a Boston shoring contractor, or write why waiting is safe. Do not leave the wrong trade on it.";
+  }
+  if (id === "two-inspections-disagree") {
+    return "Bellevue Street is not a repair yet. A special inspection rated the supports Poor. The routine report and the official record still say Satisfactory. Delegate a return visit to an inspector. Do not hire a repair crew until those two ratings agree.";
+  }
+  if (id === "after-the-flood") {
+    return "Ashfield already has a clear post-flood inspection: the July flood undermined the west support and washed stone downstream, marked critical and immediate, with no work order after it. Pass it on. A Berkshires crew can follow the more urgent jobs.";
+  }
+  if (id === "route-43-washout") {
+    return "Hancock was corrected and already released. One visit to measure the stone, then place it. If the Berkshires crew is on Becket, delegate Hancock to the next open day rather than stacking both footings on Monday.";
+  }
   return ask;
 }
 
@@ -335,24 +345,25 @@ export function plainPlan(ids: string[], speech: string) {
   const chosen = ids
     .map(findCase)
     .sort((a, b) => WEEK_ORDER.indexOf(a.id) - WEEK_ORDER.indexOf(b.id));
-  const days = chosen.map((item, index) => `${WEEKDAYS[index] ?? "The following week"} — ${item.place}, ${item.street}. ${weekLine(item.id, item.ask)}`);
+  const days = chosen.map((item, index) => {
+    const day = WEEKDAYS[index] ?? "The following week";
+    return `${day} — ${item.place}, ${item.street}.\n${weekLine(item.id, item.ask)}\nOn site that day: confirm what the report already says, then do only that. ${item.when} ${item.money[0] ? item.money[0].what + " on file is " + item.money[0].price + ". " + item.money[0].missing : ""}`;
+  });
   const places = new Set(chosen.map((item) => (item.place === "Boston" ? "Boston" : "Berkshires")));
-  const together =
-    chosen.length < 2
-      ? "One job is in the well. That crew's week is this job."
-      : places.size > 1
-        ? "Do not run these on the same day. Boston and the Berkshires need different crews. Do the critical job first. The next one starts the following day."
-        : "Same part of the state, so one crew can take them on consecutive days. Still do the critical job first.";
+  const delegation =
+    places.size > 1
+      ? "Delegation. We may need to split this. One crew cannot cover Boston and the Berkshires in the same week. Give the western jobs to the Berkshires crew and the Boston jobs to a Boston crew, on different days. Do not share a mobilization."
+      : "Delegation. One crew can hold this stretch. If that crew is already booked, delegate the later day instead of stacking every job on Monday.";
   const first = chosen[0];
-  const later =
+  const order =
     chosen.length > 1
-      ? chosen
+      ? `Order. ${first.place} is first because it cannot wait. ${chosen
           .slice(1)
-          .map((item) => `${item.place} waits until ${first.place} is underway.`)
-          .join(" ")
-      : "";
+          .map((item) => `${item.place} follows, not beside it.`)
+          .join(" ")}`
+      : "Order. This is the only job in the well, so the week belongs to it.";
   const heard = speech.trim() ? `You added: “${speech.trim()}”` : "";
-  return [heard, "This week", ...days, together, later, "Nothing here is a dollar total. Prices on file are per ton or per cubic yard, and the reports did not give those quantities."]
+  return [heard, "This week", ...days, order, delegation, "Nothing here is a dollar total. Prices on file are per ton or per cubic yard, and the reports did not give those quantities."]
     .filter(Boolean)
     .join("\n\n");
 }

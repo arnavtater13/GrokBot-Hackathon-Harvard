@@ -4,25 +4,30 @@ import { caseFiles, type CaseFile } from "@/data/cases";
 const COAST: [number, number][] = [
   [-73.5, 42.08],
   [-73.26, 42.75],
-  [-72.55, 42.75],
-  [-71.79, 42.7],
-  [-71.09, 42.87],
-  [-70.6, 42.88],
-  [-70.58, 42.62],
-  [-70.78, 42.58],
-  [-70.92, 42.36],
-  [-70.72, 42.2],
-  [-70.48, 41.93],
-  [-70.3, 41.78],
-  [-70.02, 41.68],
-  [-69.96, 41.55],
-  [-70.25, 41.62],
-  [-70.55, 41.74],
-  [-70.95, 41.52],
-  [-71.35, 41.58],
-  [-71.95, 41.73],
-  [-72.55, 41.78],
-  [-73.05, 42.03],
+  [-72.55, 42.73],
+  [-71.9, 42.7],
+  [-71.5, 42.75],
+  [-71.08, 42.87],
+  [-70.8, 42.89],
+  [-70.57, 42.81],
+  [-70.59, 42.66],
+  [-70.67, 42.58],
+  [-70.9, 42.46],
+  [-70.98, 42.34],
+  [-70.86, 42.28],
+  [-70.62, 42.16],
+  [-70.48, 41.95],
+  [-70.28, 41.76],
+  [-70.02, 41.66],
+  [-69.95, 41.55],
+  [-70.2, 41.6],
+  [-70.55, 41.73],
+  [-70.78, 41.58],
+  [-71.1, 41.5],
+  [-71.55, 41.55],
+  [-72.05, 41.68],
+  [-72.7, 41.78],
+  [-73.15, 42.02],
   [-73.5, 42.08],
 ];
 
@@ -99,9 +104,12 @@ export function ProjectMap({
         role="img"
         aria-label="Massachusetts bridge projects"
       >
-        <rect x="0" y="0" width={BOX.w} height={BOX.h} fill="#1a212b" />
-        <path d={coast} fill="#3a4450" stroke="#6d7884" strokeWidth="3" pointerEvents="none" />
-        <path d={pike} fill="none" stroke="#8d97a1" strokeOpacity="0.45" strokeWidth="2" pointerEvents="none" />
+        <rect x="0" y="0" width={BOX.w} height={BOX.h} fill="#2a3038" />
+        <path d={coast} fill="#8b939c" stroke="#d5d8dc" strokeWidth="3" pointerEvents="none" />
+        <path d={pike} fill="none" stroke="#6e767e" strokeOpacity="0.7" strokeWidth="2" pointerEvents="none" />
+        <text x={xy(-71.06, 42.36).x} y={xy(-71.06, 42.36).y} fill="#4e565e" fontSize="18" fontFamily="Barlow Condensed, sans-serif" pointerEvents="none">Boston</text>
+        <text x={xy(-72.59, 42.1).x} y={xy(-72.59, 42.1).y} fill="#4e565e" fontSize="16" fontFamily="Barlow Condensed, sans-serif" pointerEvents="none">Springfield</text>
+        <text x={xy(-73.25, 42.45).x} y={xy(-73.25, 42.45).y} fill="#4e565e" fontSize="16" fontFamily="Barlow Condensed, sans-serif" pointerEvents="none">Pittsfield</text>
         {caseFiles.map((item, index) => (
           <Pin key={item.id} item={item} index={index} active={item.id === selected.id} onSelect={onSelect} />
         ))}

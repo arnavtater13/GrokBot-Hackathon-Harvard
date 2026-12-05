@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Inbox, flagsForFile } from "@/components/inbox";
-import { caseFiles, stageLabel } from "@/data/cases";
+import { caseFiles, stageLabel, type CaseFile } from "@/data/cases";
 import { rateFeature } from "@/data/bridges";
 import { usePortal } from "@/lib/portal-store";
 import { Well } from "./black-hole";
@@ -91,17 +90,14 @@ export function InspectorView() {
             {file.place} · {file.street}
           </p>
           <FileNote file={file.file} />
-          <div className="mt-4 rounded-xl border border-line bg-[#071422] p-4">
-            <p className="text-sm text-brass">{file.report.heading}</p>
-            <p className="mt-2 text-sm leading-relaxed">{file.why}</p>
-            <p className="mt-3 text-sm leading-relaxed">{file.report.body}</p>
-            <p className="mt-3 text-sm leading-relaxed">{file.ask}</p>
-            <p className="mt-2 text-sm text-muted">{file.when}</p>
-            <p className="mt-1 text-sm text-muted">{file.crew}</p>
-            <p className="mt-3 text-sm text-urgent">{file.report.marked}</p>
+          <div className="mt-4 space-y-3 rounded-xl border border-line bg-[#071422] p-4">
+            {writeup(file).map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="text-sm leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
           </div>
-          {file.rule ? <p className="mt-3 text-sm leading-relaxed text-muted">{file.rule}</p> : null}
-          {paper ? <ReportMatch name={paper} /> : null}
+          {paper ? <p className="mt-3 text-sm text-muted">Paper in the well: {paper}. It is attached to this summary. It is not a separate flag list.</p> : null}
           {state?.statusNote ? (
             <p className="mt-4 rounded-xl border border-brass/40 bg-[#071422] px-3 py-3 text-sm">
               From the working engineer: {state.statusNote}
@@ -151,79 +147,46 @@ export function InspectorView() {
         </article>
 
         <aside>
-          <h2 className="font-serif text-2xl uppercase">Passed on</h2>
+          <h2 className="font-serif text-2xl uppercase">Projects on this desk</h2>
           <div className="mt-2 grid gap-2">
-            {caseFiles
-              .filter((item) => live[item.id]?.stage !== "with_inspector")
-              .map((item) => {
-                const itemState = live[item.id];
-                const note = itemState?.statusNote ?? "";
-                const delayed = note.startsWith("Delayed") || itemState?.stage === "sent_back" || itemState?.stage === "needs_changes";
-                const moving = note.startsWith("In progress") || itemState?.stage === "approved";
-                const dot = delayed ? "bg-[#ff5d73]" : moving ? "bg-[#3dde8b]" : "bg-brass";
-                return (
-                  <button key={item.id} type="button" onClick={() => setOpenId(item.id)} className="rounded-xl border border-line bg-card px-3 py-3 text-left">
-                    <span className="flex items-center gap-2 text-sm font-semibold">
-                      <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
-                      {item.place}, {item.street}
-                    </span>
-                    <span className="mt-1 block text-xs text-muted">{note || (itemState ? stageLabel(itemState.stage) : "")}</span>
-                  </button>
-                );
-              })}
-          </div>
-          <h2 className="mt-4 font-serif text-2xl uppercase">On this desk</h2>
-          <div className="mt-2 grid gap-2">
-            {caseFiles
-              .filter((item) => live[item.id]?.stage === "with_inspector")
-              .map((item) => (
-                <button key={item.id} type="button" draggable onDragStart={(event) => event.dataTransfer.setData("application/x-project", item.id)} onClick={() => putInWell(item.id)} className="rounded-xl border border-line bg-card px-3 py-3 text-left">
+            {caseFiles.map((item, index) => {
+              const itemState = live[item.id];
+              const note = itemState?.statusNote ?? "";
+              const here = itemState?.stage === "with_inspector";
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  draggable
+                  onDragStart={(event) => event.dataTransfer.setData("application/x-project", item.id)}
+                  onClick={() => putInWell(item.id)}
+                  className={`rounded-xl border px-3 py-3 text-left ${item.id === file.id ? "border-brass bg-navy" : "border-line bg-card"}`}
+                >
                   <span className="block text-sm font-semibold">
-                    {item.place}, {item.street}
+                    Project {index + 1} · {item.place}
                   </span>
-                  <span className="mt-1 block text-xs text-muted">{item.headline}</span>
+                  <span className="mt-1 block text-xs text-muted">{item.street}</span>
+                  <span className="mt-1 block text-xs text-brass">{here ? "On this desk" : note || (itemState ? stageLabel(itemState.stage) : "")}</span>
                 </button>
-              ))}
+              );
+            })}
           </div>
         </aside>
       </div>
-      <section className="rounded-2xl border border-line bg-card p-4">
-        <h2 className="font-serif text-2xl uppercase">Flag list</h2>
-        <div className="mt-3">
-          <Inbox embedded />
-        </div>
-      </section>
     </div>
   );
 }
 
-function ReportMatch({ name }: { name: string }) {
-  const flags = flagsForFile(name);
-  if (!flags.length) return <p className="mt-4 text-sm text-urgent">This report isn't in the batch yet.</p>;
-  const first = flags[0];
-  return (
-    <section className="mt-4 rounded-xl border border-line bg-[#071422] p-4">
-      <p className="text-sm font-semibold">
-        {first.bdept} · {first.town} · {first.inspection_date} · {flags.length} {flags.length === 1 ? "flag" : "flags"}
-      </p>
-      <div className="mt-3 grid gap-3">
-        {flags.map((flag) => (
-          <article key={flag.id}>
-            <p className="text-xs uppercase tracking-wide text-brass">{flag.check}</p>
-            <p className="mt-1 text-sm">{flag.title}</p>
-            <ul className="mt-2 space-y-1">
-              {flag.evidence.map((item, index) => (
-                <li key={`${flag.id}-${index}`} className="text-xs leading-relaxed text-muted">
-                  “{item.quote}” — {item.source}
-                  {item.page ? `, page ${item.page}` : ""}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
+function writeup(file: CaseFile) {
+  const price = file.money[0];
+  return [
+    `${file.report.heading}. ${file.place}, ${file.street}. ${file.headline}`,
+    file.why,
+    `What the page records: ${file.report.body} ${file.report.marked}.`,
+    file.rule ?? "",
+    `What this desk is sending on: ${file.ask} ${file.when} ${file.crew}`,
+    price ? `${price.what} is listed at ${price.price}. ${price.missing}` : "",
+  ].filter(Boolean);
 }
 
 function seed(id: string): Meter[] {
