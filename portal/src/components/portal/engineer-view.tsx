@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { caseFiles, findCase, plainPlan, progressFor, stageLabel } from "@/data/cases";
 import { draftPlan, readPlan } from "@/lib/plan.functions";
 import { usePortal } from "@/lib/portal-store";
@@ -34,6 +34,11 @@ export function EngineerView() {
   const look = useQuickLook();
   const focused = findCase(focus);
   const focusedLive = live[focus];
+
+  useEffect(() => {
+    if (incoming.length === 0) return;
+    setWell((current) => (current.length === 0 ? incoming.map((item) => item.id) : current));
+  }, [incoming]);
 
   const facts = useMemo(() => {
     const ids = well.length ? well : [focus];
@@ -158,8 +163,8 @@ export function EngineerView() {
           <button type="button" disabled={busy} onClick={() => void buildPlan()} className="mt-4 h-11 rounded-lg bg-navy px-4 text-sm text-on-navy disabled:opacity-50">
             {busy ? "Building…" : "Build the plan"}
           </button>
-          <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed">{planText || focusedLive?.plan || "Press build. The well already has the files. Speak only if you want to add something."}</p>
-          {planText || focusedLive?.plan ? (
+          <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed">{planText || "Press build. The well already has the files. Speak only if you want to add something."}</p>
+          {planText ? (
             <button type="button" onClick={sendUp} className="mt-4 h-11 rounded-lg bg-brass px-4 text-sm font-semibold text-on-brass">
               Send this plan up
             </button>
