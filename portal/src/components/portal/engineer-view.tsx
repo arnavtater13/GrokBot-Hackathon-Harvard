@@ -1,39 +1,50 @@
 import { useMemo, useState } from "react";
-import { progressFor, stageLabel } from "@/data/cases";
-import { jobById, jobs, jobsByScore, type BridgeJob } from "@/data/bridges";
+import { caseFiles, findCase, plainPlan, progressFor, stageLabel } from "@/data/cases";
 import { draftPlan, readPlan } from "@/lib/plan.functions";
 import { usePortal } from "@/lib/portal-store";
-import { heardLine, matchSpeech, Well } from "./black-hole";
+import { Well } from "./black-hole";
 import { BubbleLine, caseTrail, TrailList } from "./frame";
 import { ProjectMap } from "./project-map";
+import { HoverNote, ReportPreview, useQuickLook } from "./quick-look";
 
 const STATUSES = ["In progress", "Delayed", "Waiting on a measure"] as const;
+
+function barTone(pct: number): "red" | "yellow" | "green" {
+  if (pct >= 70) return "green";
+  if (pct >= 40) return "yellow";
+  return "red";
+}
 
 export function EngineerView() {
   const live = usePortal((state) => state.live);
   const savePlan = usePortal((state) => state.savePlan);
   const passToManager = usePortal((state) => state.passToManager);
   const setStatusNote = usePortal((state) => state.setStatusNote);
-  const incoming = jobsByScore.filter((item) => item.flags > 0).slice(0, 16);
-  const ongoing = jobs.filter((item) => item.story || item.rating <= 3);
-  const [well, setWell] = useState<string[]>(["two-inspections-disagree", "winter-shoring"]);
+  const incoming = caseFiles.filter((item) => {
+    const stage = live[item.id]?.stage;
+    return stage === "with_engineer" || stage === "needs_changes";
+  });
+  const [well, setWell] = useState<string[]>(incoming.map((item) => item.id));
   const [speech, setSpeech] = useState("");
-  const [plans, setPlans] = useState<Record<string, string>>({});
-  const [marks, setMarks] = useState<Record<string, string>>({});
+  const [planText, setPlanText] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
-  const [focus, setFocus] = useState(incoming[0]?.id ?? jobs[0].id);
-  const focused = jobById(focus);
+  const [focus, setFocus] = useState(incoming[0]?.id ?? caseFiles[0].id);
+  const [extra, setExtra] = useState<Record<string, string>>({});
+  const look = useQuickLook();
+  const focused = findCase(focus);
+  const focusedLive = live[focus];
 
   const facts = useMemo(() => {
     const ids = well.length ? well : [focus];
     return ids
       .map((id) => {
-        const job = jobById(id);
-        return `${job.place}, ${job.street} (${job.bdept}). ${job.headline} Crew: ${job.crew}. District: ${job.district}. Rating ${job.rating}. ${job.ask}`;
+        const file = findCase(id);
+        const state = live[id];
+        return [file.headline, file.ask, file.why, file.crew, file.when, state?.note ? `Inspection note: ${state.note}` : ""].filter(Boolean).join("\n");
       })
       .join("\n\n");
-  }, [well, focus]);
+  }, [well, focus, live]);
 
   function addToWell(id: string) {
     setWell((current) => (current.includes(id) ? current : [...current, id]));
@@ -41,21 +52,17 @@ export function EngineerView() {
     setSent(false);
   }
 
-  function localPlan(said: string) {
-    const ids = well.length ? well : [focus];
-    const chosen = ids.map(jobById);
-    const districts = new Set(chosen.map((item) => item.district));
-    const steps = chosen.map((item) => `${item.place}, ${item.street}. ${item.headline} Use the ${item.crew}.`);
-    const split = districts.size > 1 ? "Berkshires work and Boston work cannot share a crew this week." : "These sit in one district, so one mobilization can cover them.";
-    const heard = said.trim() ? `Heard from the well: ${said.trim()}` : "Built from the files on the desk. Nothing extra was spoken.";
-    return [heard, ...steps, split, "Unit prices are on file. There is no dollar total until someone measures the quantity."].join("\n\n");
+  function toggleWell(id: string) {
+    setWell((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
+    setFocus(id);
+    setSent(false);
   }
 
   async function buildPlan() {
     const ids = well.length ? well : [focus];
     setBusy(true);
     setSent(false);
-    let written = localPlan(speech);
+    let written = plainPlan(ids, speech);
     try {
       const result = await draftPlan({ data: { speech, facts } });
       if (result.ok) {
@@ -64,75 +71,101 @@ export function EngineerView() {
         if (fromModel.trim()) written = fromModel;
       }
     } catch {
-      written = localPlan(speech);
+      written = plainPlan(ids, speech);
     }
-    setPlans((current) => ({ ...current, [focus]: written }));
-    for (const id of ids) {
-      if (jobById(id).story) savePlan(id, written);
-    }
+    setPlanText(written);
+    for (const id of ids) savePlan(id, written);
     setBusy(false);
   }
 
   function mark(status: (typeof STATUSES)[number]) {
-    setMarks((current) => ({ ...current, [focus]: status }));
-    if (focused.story) setStatusNote(focus, status);
+    const note = extra[focus]?.trim();
+    setStatusNote(focus, note ? `${status}. ${note}` : status);
   }
 
-  const shownPlan = plans[focus] || (focused.story ? live[focus]?.plan : "") || "";
-  const shownStatus = marks[focus] || (focused.story ? live[focus]?.statusNote : "") || "";
+  function sendUp() {
+    const ids = (well.length ? well : [focus]).filter((id) => caseFiles.some((item) => item.id === id));
+    passToManager(ids);
+    for (const id of ids) {
+      const note = extra[id]?.trim();
+      setStatusNote(id, note ? `Waiting on a measure. ${note}` : "Waiting on a measure");
+    }
+    setSent(true);
+  }
+
+  const shownStatus = focusedLive?.statusNote ?? "";
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <Well
-        heard={speech ? heardLine(speech) : well.length ? `${well.length} in the well` : ""}
+        heard={speech ? `Heard: ${speech}` : well.length ? `${well.length} in the well` : ""}
         onHeard={(text) => {
           setSpeech(text);
-          const hit = matchSpeech(text);
+          const hit = caseFiles.find((item) => text.toLowerCase().includes(item.place.toLowerCase()) || text.toLowerCase().includes(item.street.toLowerCase()));
           if (hit) addToWell(hit.id);
         }}
         onProject={addToWell}
         onFile={(name) => setSpeech((current) => `${current} Paper: ${name}`.trim())}
       />
-      <div className="grid min-h-0 flex-1 gap-3 xl:grid-cols-[16rem_minmax(0,1fr)_16rem]">
-        <div className="flex min-h-0 flex-col gap-3">
-          <section className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-[#1d4e73] bg-card/80 p-3">
-            <h2 className="font-serif text-xl uppercase">Ongoing</h2>
+
+      <div className="grid items-start gap-4 xl:grid-cols-[18rem_minmax(0,1fr)_17rem]">
+        <div className="grid gap-3">
+          <section className="max-h-80 overflow-y-auto rounded-2xl border border-line bg-card p-3">
+            <h2 className="font-serif text-2xl uppercase">Ongoing</h2>
             <div className="mt-2 grid gap-2">
-              {ongoing.map((item) => (
-                <JobButton key={item.bdept} item={item} active={item.id === focus} onPick={setFocus} />
-              ))}
+              {caseFiles.map((item, index) => {
+                const state = live[item.id];
+                const bar = progressFor(item.id, state?.stage ?? "with_inspector");
+                const tone = barTone(bar.pct);
+                return (
+                  <div key={item.id} className="relative" onMouseEnter={() => look.setHoverId(item.id)} onMouseLeave={() => look.setHoverId((current) => (current === item.id ? null : current))}>
+                    <button
+                      type="button"
+                      draggable
+                      onDragStart={(event) => event.dataTransfer.setData("application/x-project", item.id)}
+                      onClick={() => setFocus(item.id)}
+                      className={`w-full rounded-xl border px-3 py-2 text-left ${item.id === focus ? "border-brass" : "border-line"} bg-[#071422]`}
+                    >
+                      <span className="block text-sm font-semibold">
+                        Project {index + 1} · {item.place}
+                      </span>
+                      <span className="block text-xs text-muted">{item.street}</span>
+                      <span className="mt-1 block text-xs text-muted">{state ? stageLabel(state.stage) : ""}</span>
+                      <span className="mt-1 block text-xs">{bar.pct}% complete</span>
+                      <BubbleLine pct={bar.pct} tone={tone} />
+                    </button>
+                    {look.hoverId === item.id ? <HoverNote id={item.id} /> : null}
+                  </div>
+                );
+              })}
             </div>
           </section>
           <ProjectMap selectedId={focus} onSelect={setFocus} compact />
         </div>
-        <article className="min-h-0 overflow-y-auto rounded-2xl border border-[#1d4e73] bg-card/90 p-4">
+
+        <article className="rounded-2xl border border-line bg-card p-5">
           <h2 className="font-serif text-3xl uppercase">Action plan</h2>
           <p className="mt-1 text-sm text-muted">
-            {focused.place}, {focused.street} · {focused.bdept}
+            {focused.place}, {focused.street}
           </p>
-          <p className="mt-2 text-sm leading-relaxed">{focused.headline}</p>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void buildPlan()}
-            className="mt-4 h-11 rounded-full bg-navy px-5 text-sm text-on-navy disabled:opacity-50"
-          >
+          <p className="mt-3 text-sm leading-relaxed">{focused.headline}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{focused.why}</p>
+          <div className="mt-3 rounded-xl border border-line bg-[#071422] p-3">
+            <p className="text-xs text-brass">{focused.report.heading}</p>
+            <p className="mt-1 text-sm leading-relaxed">{focused.report.body}</p>
+            <p className="mt-2 text-sm text-urgent">{focused.report.marked}</p>
+          </div>
+          <button type="button" disabled={busy} onClick={() => void buildPlan()} className="mt-4 h-11 rounded-lg bg-navy px-4 text-sm text-on-navy disabled:opacity-50">
             {busy ? "Building…" : "Build the plan"}
           </button>
-          <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed">{shownPlan || "The well already has the files. Press build. Speak only if you want to add something."}</p>
-          {shownPlan ? (
-            <button
-              type="button"
-              onClick={() => {
-                passToManager(well.filter((id) => jobById(id).story));
-                setSent(true);
-              }}
-              className="mt-4 h-11 rounded-full bg-brass px-4 text-sm font-semibold text-on-brass"
-            >
+          <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed">{planText || focusedLive?.plan || "Press build. The well already has the files. Speak only if you want to add something."}</p>
+          {planText || focusedLive?.plan ? (
+            <button type="button" onClick={sendUp} className="mt-4 h-11 rounded-lg bg-brass px-4 text-sm font-semibold text-on-brass">
               Send this plan up
             </button>
           ) : null}
-          {sent ? <p className="mt-3 text-sm font-medium text-ok">Sent ✓</p> : null}
+          {sent ? <p className="mt-3 text-sm font-medium text-ok">Sent. Inspection can see: waiting on a measure.</p> : null}
+
           <h3 className="mt-6 text-xs uppercase tracking-wide text-muted">Status back to inspection</h3>
           <div className="mt-2 flex flex-wrap gap-2">
             {STATUSES.map((status) => (
@@ -140,55 +173,66 @@ export function EngineerView() {
                 key={status}
                 type="button"
                 onClick={() => mark(status)}
-                className={`h-10 rounded-full border px-3 text-sm ${shownStatus === status ? "border-brass bg-navy text-on-navy" : "border-[#1d4e73]"}`}
+                className={`h-10 rounded-full border px-3 text-sm ${shownStatus.startsWith(status) ? "border-brass bg-navy text-on-navy" : "border-line"}`}
               >
                 {status}
               </button>
             ))}
           </div>
-          <TrailList items={caseTrail(focused.story ? live[focus] : undefined)} />
+          <label className="mt-3 block text-sm" htmlFor="extra-note">
+            Additional notes
+          </label>
+          <textarea
+            id="extra-note"
+            value={extra[focus] ?? ""}
+            onChange={(event) => {
+              const value = event.target.value;
+              setExtra((current) => ({ ...current, [focus]: value }));
+              const status = STATUSES.find((item) => shownStatus.startsWith(item));
+              if (status) setStatusNote(focus, value.trim() ? `${status}. ${value.trim()}` : status);
+            }}
+            rows={2}
+            className="mt-1 w-full rounded-lg border border-line bg-[#071422] px-3 py-2 text-sm"
+            placeholder="Anything inspection should know about this job."
+          />
+          <TrailList items={caseTrail(focusedLive)} />
         </article>
-        <aside className="min-h-0 overflow-y-auto rounded-2xl border border-[#1d4e73] bg-card/80 p-3">
-          <h2 className="font-serif text-xl uppercase">New from inspection</h2>
+
+        <aside className="rounded-2xl border border-line bg-card p-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-serif text-2xl uppercase">New from inspection</h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => setWell(incoming.map((item) => item.id))}
+            className="mt-2 h-9 rounded-full border border-line px-3 text-xs"
+          >
+            Select all
+          </button>
           <div className="mt-2 grid gap-2">
+            {incoming.length === 0 ? <p className="text-sm text-muted">Nothing new from inspection.</p> : null}
             {incoming.map((item) => (
-              <button
-                key={item.bdept}
-                type="button"
-                draggable
-                onDragStart={(event) => event.dataTransfer.setData("application/x-project", item.id)}
-                onClick={() => addToWell(item.id)}
-                className="rounded-xl border border-[#1d4e73] bg-[#071422] px-3 py-2 text-left"
-              >
-                <span className="block text-sm font-semibold">
-                  {item.place}, {item.street}
-                </span>
-                <span className="mt-1 block text-xs text-muted">{item.headline}</span>
-                {well.includes(item.id) ? <span className="mt-1 block text-xs text-brass">In the well</span> : null}
-              </button>
+              <div key={item.id} className="relative" onMouseEnter={() => look.setHoverId(item.id)} onMouseLeave={() => look.setHoverId((current) => (current === item.id ? null : current))}>
+                <button
+                  type="button"
+                  draggable
+                  onDragStart={(event) => event.dataTransfer.setData("application/x-project", item.id)}
+                  onClick={() => toggleWell(item.id)}
+                  className={`w-full rounded-xl border px-3 py-3 text-left ${well.includes(item.id) ? "border-brass" : "border-line"} bg-[#071422]`}
+                >
+                  <span className="block text-sm font-semibold">
+                    {item.place}, {item.street}
+                  </span>
+                  <span className="mt-1 block text-xs text-muted">{item.headline}</span>
+                  {well.includes(item.id) ? <span className="mt-1 block text-xs text-brass">Selected</span> : <span className="mt-1 block text-xs text-muted">Click to select, or drag into the well</span>}
+                </button>
+                {look.hoverId === item.id ? <HoverNote id={item.id} /> : null}
+              </div>
             ))}
           </div>
         </aside>
       </div>
+      <ReportPreview id={look.openId} onClose={() => look.setOpenId(null)} />
     </div>
-  );
-}
-
-function JobButton({ item, active, onPick }: { item: BridgeJob; active: boolean; onPick: (id: string) => void }) {
-  const bar = item.story ? progressFor(item.id, "with_engineer") : { pct: Math.max(15, 100 - item.rating * 10), tone: item.rating <= 3 ? ("red" as const) : ("yellow" as const) };
-  return (
-    <button
-      type="button"
-      draggable
-      onDragStart={(event) => event.dataTransfer.setData("application/x-project", item.id)}
-      onClick={() => onPick(item.id)}
-      className={`rounded-xl border px-3 py-2 text-left ${active ? "border-brass" : "border-[#1d4e73]"} bg-[#071422]`}
-    >
-      <span className="block text-sm font-semibold">
-        {item.place}, {item.street}
-      </span>
-      <span className="block text-xs text-muted">{item.story ? stageLabel("with_engineer") : `Rating ${item.rating}`}</span>
-      <BubbleLine pct={bar.pct} tone={bar.tone} />
-    </button>
   );
 }

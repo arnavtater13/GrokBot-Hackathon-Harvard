@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
-import { stageLabel } from "@/data/cases";
-import { jobById, jobsByScore, rateFeature, type BridgeJob } from "@/data/bridges";
+import { caseFiles, stageLabel } from "@/data/cases";
+import { rateFeature } from "@/data/bridges";
 import { usePortal } from "@/lib/portal-store";
-import { matchSpeech, Well } from "./black-hole";
+import { Well } from "./black-hole";
 import { FileNote, meterColor } from "./frame";
 
 type Meter = { name: string; value: number; made?: boolean };
 
-const STARTERS = ["Risk", "Safety", "Observations", "Severity"] as const;
+const SEED: Record<string, number[]> = {
+  "footing-washout": [8, 7, 8, 8],
+  "two-inspections-disagree": [7, 6, 7, 6],
+  "winter-shoring": [8, 8, 5, 8],
+  "after-the-flood": [5, 5, 4, 5],
+  "route-43-washout": [6, 6, 5, 7],
+};
 
 export function InspectorView() {
   const live = usePortal((state) => state.live);
@@ -15,98 +21,95 @@ export function InspectorView() {
   const passToEngineer = usePortal((state) => state.passToEngineer);
   const [openId, setOpenId] = useState("after-the-flood");
   const [paper, setPaper] = useState("");
-  const [extra, setExtra] = useState("");
-  const [meters, setMeters] = useState<Meter[]>([]);
-  const [notes, setNotes] = useState<Record<string, string>>({});
-  const job = jobById(openId);
-  const state = job.story ? live[job.id] : undefined;
-  const passed = jobsByScore.filter((item) => (item.story ? live[item.id]?.stage !== "with_inspector" : item.rating > 4)).slice(0, 10);
-  const here = jobsByScore.filter((item) => item.rating <= 4).slice(0, 8);
+  const [inWell, setInWell] = useState("after-the-flood");
+  const [extraName, setExtraName] = useState("");
+  const [meters, setMeters] = useState<Meter[]>(seed("after-the-flood"));
+  const file = caseFiles.find((item) => item.id === openId) ?? caseFiles[0];
+  const state = live[file.id];
 
   useEffect(() => {
-    setMeters(seed(job));
-  }, [job]);
+    setMeters(seed(openId));
+  }, [openId]);
 
-  function setValue(name: string, value: number) {
-    setMeters((current) => current.map((item) => (item.name === name ? { ...item, value } : item)));
-  }
-
-  function addFeature() {
-    const name = extra.trim();
-    if (!name) return;
-    setMeters((current) => [...current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()), { name, value: rateFeature(name), made: true }]);
-    setExtra("");
+  function putInWell(id: string) {
+    setOpenId(id);
+    setInWell(id);
   }
 
   function send() {
+    const comments = state?.note.trim() ?? "";
     const line = [
-      meters.map((item) => `${item.name} ${item.value}/10`).join(", "),
-      paper ? `Paper in the well: ${paper}.` : "",
-      notes[job.id]?.trim() ?? "",
+      `Summary: ${file.headline}`,
+      file.report.marked,
+      meters.map((item) => `${item.name} ${item.value} out of 10`).join(". "),
+      comments ? `Additional comments: ${comments}` : "",
+      paper ? `Paper: ${paper}` : "",
     ]
       .filter(Boolean)
       .join(". ");
-    if (job.story) {
-      setNote(job.id, line);
-      passToEngineer(job.id);
-    }
-    setNotes((current) => ({ ...current, [job.id]: "" }));
+    setNote(file.id, line);
+    if (state?.stage === "with_inspector") passToEngineer(file.id);
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
-      <Well
-        heard={paper ? `Paper: ${paper}` : ""}
-        onFile={setPaper}
-        onProject={setOpenId}
-        onHeard={(text) => {
-          const hit = matchSpeech(text);
-          if (hit) setOpenId(hit.id);
-        }}
-      />
-      <div className="grid min-h-0 flex-1 gap-3 xl:grid-cols-[16rem_minmax(0,1fr)_16rem]">
-        <aside className="min-h-0 overflow-y-auto rounded-2xl border border-[#1d4e73] bg-card/90 p-4">
-          <h2 className="font-serif text-2xl uppercase leading-none">Note to the working engineer</h2>
-          <p className="mt-2 text-xs text-muted">
-            {job.place}, {job.street}
+    <div className="space-y-4">
+      <Well heard={paper ? `Paper: ${paper}` : ""} onFile={setPaper} onProject={putInWell} />
+      <div className="grid items-start gap-4 xl:grid-cols-[16rem_minmax(0,1fr)_16rem]">
+        <aside className="rounded-2xl border border-line bg-card p-4">
+          <h2 className="font-serif text-2xl uppercase leading-none">Additional comments</h2>
+          <p className="mt-2 text-sm text-muted">For the working engineer, on this project only.</p>
+          <p className="mt-2 text-xs text-brass">
+            {file.place}, {file.street}
           </p>
           <textarea
-            value={job.story ? (state?.note ?? "") : (notes[job.id] ?? "")}
-            onChange={(event) => {
-              if (job.story) setNote(job.id, event.target.value);
-              else setNotes((current) => ({ ...current, [job.id]: event.target.value }));
-            }}
-            rows={5}
-            className="mt-3 w-full rounded-lg border border-[#1d4e73] bg-[#071422] px-3 py-2 text-sm"
-            placeholder="What you saw that the page does not say."
+            value={state?.note ?? ""}
+            onChange={(event) => setNote(file.id, event.target.value)}
+            rows={6}
+            className="mt-3 w-full rounded-lg border border-line bg-[#071422] px-3 py-2 text-sm"
+            placeholder="Anything the page does not already say."
           />
-          <button type="button" onClick={send} className="mt-3 h-11 w-full rounded-full bg-brass text-sm font-semibold text-on-brass">
-            Send this report
+          <button type="button" onClick={send} className="mt-3 h-11 w-full rounded-lg bg-brass text-sm font-semibold text-on-brass">
+            {state?.stage === "with_inspector" ? "Send this report" : "Update the comments"}
           </button>
         </aside>
-        <article className="min-h-0 overflow-y-auto rounded-2xl border border-[#1d4e73] bg-card/90 p-4">
-          <h2 className="font-serif text-4xl uppercase leading-none">{job.place}</h2>
-          <p className="mt-1 text-sm text-muted">
-            {job.street} · {job.headline}
+
+        <article className="rounded-2xl border border-line bg-card p-5">
+          {inWell === file.id ? (
+            <p className="text-xs uppercase tracking-[0.16em] text-brass">Summarized from the well</p>
+          ) : null}
+          <h2 className="mt-1 font-serif text-4xl uppercase leading-none">{file.headline}</h2>
+          <p className="mt-2 text-sm text-muted">
+            {file.place} · {file.street}
           </p>
-          <FileNote file={job.bdept} />
-          <p className="mt-3 text-sm leading-relaxed">{job.detail}</p>
+          <FileNote file={file.file} />
+          <div className="mt-4 rounded-xl border border-line bg-[#071422] p-4">
+            <p className="text-sm text-brass">{file.report.heading}</p>
+            <p className="mt-2 text-sm leading-relaxed">{file.report.body}</p>
+            <p className="mt-3 text-sm leading-relaxed">{file.why}</p>
+            <p className="mt-3 text-sm text-urgent">{file.report.marked}</p>
+          </div>
+          {file.rule ? <p className="mt-3 text-sm leading-relaxed text-muted">{file.rule}</p> : null}
+          {state?.statusNote ? (
+            <p className="mt-4 rounded-xl border border-brass/40 bg-[#071422] px-3 py-3 text-sm">
+              From the working engineer: {state.statusNote}
+            </p>
+          ) : null}
           <div className="mt-4 grid gap-3">
             {meters.map((meter) => (
               <label key={meter.name} className="block">
                 <span className="flex items-baseline justify-between text-sm">
                   <span>
                     {meter.name}
-                    {meter.made ? <span className="ml-2 text-xs text-muted">read by the well</span> : null}
+                    {meter.made ? <span className="ml-2 text-xs text-muted">first read</span> : null}
                   </span>
-                  <span className={`font-serif text-2xl ${meterColor(meter.value)}`}>{meter.value}/10</span>
+                  <span className={`font-serif text-2xl ${meterColor(meter.value)}`}>{meter.value} out of 10</span>
                 </span>
                 <input
                   type="range"
                   min={1}
                   max={10}
                   value={meter.value}
-                  onChange={(event) => setValue(meter.name, Number(event.target.value))}
+                  onChange={(event) => setMeters((current) => current.map((item) => (item.name === meter.name ? { ...item, value: Number(event.target.value) } : item)))}
                   className="mt-1 w-full accent-[#f9cf51]"
                 />
               </label>
@@ -116,37 +119,58 @@ export function InspectorView() {
             className="mt-4 flex gap-2"
             onSubmit={(event) => {
               event.preventDefault();
-              addFeature();
+              const name = extraName.trim();
+              if (!name) return;
+              setMeters((current) => [...current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()), { name, value: rateFeature(name), made: true }]);
+              setExtraName("");
             }}
           >
             <input
-              value={extra}
-              onChange={(event) => setExtra(event.target.value)}
+              value={extraName}
+              onChange={(event) => setExtraName(event.target.value)}
               placeholder="Add a feature"
-              className="h-10 min-w-0 flex-1 rounded-full border border-[#1d4e73] bg-[#071422] px-3 text-sm"
+              className="h-10 min-w-0 flex-1 rounded-full border border-line bg-[#071422] px-3 text-sm"
             />
-            <button type="submit" className="h-10 rounded-full border border-[#1d4e73] px-3 text-sm">
+            <button type="submit" className="h-10 rounded-full border border-line px-3 text-sm">
               Add
             </button>
           </form>
         </article>
-        <aside className="min-h-0 overflow-y-auto">
+
+        <aside>
           <h2 className="font-serif text-2xl uppercase">Passed on</h2>
           <div className="mt-2 grid gap-2">
-            {passed.map((item) => (
-              <StatusCard key={item.bdept} item={item} status={item.story ? live[item.id]?.statusNote : ""} stage={item.story ? live[item.id]?.stage : undefined} onPick={setOpenId} />
-            ))}
+            {caseFiles
+              .filter((item) => live[item.id]?.stage !== "with_inspector")
+              .map((item) => {
+                const itemState = live[item.id];
+                const note = itemState?.statusNote ?? "";
+                const delayed = note.startsWith("Delayed") || itemState?.stage === "sent_back" || itemState?.stage === "needs_changes";
+                const moving = note.startsWith("In progress") || itemState?.stage === "approved";
+                const dot = delayed ? "bg-[#ff5d73]" : moving ? "bg-[#3dde8b]" : "bg-brass";
+                return (
+                  <button key={item.id} type="button" onClick={() => setOpenId(item.id)} className="rounded-xl border border-line bg-card px-3 py-3 text-left">
+                    <span className="flex items-center gap-2 text-sm font-semibold">
+                      <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
+                      {item.place}, {item.street}
+                    </span>
+                    <span className="mt-1 block text-xs text-muted">{note || (itemState ? stageLabel(itemState.stage) : "")}</span>
+                  </button>
+                );
+              })}
           </div>
-          <h2 className="mt-4 font-serif text-2xl uppercase">Still here</h2>
+          <h2 className="mt-4 font-serif text-2xl uppercase">On this desk</h2>
           <div className="mt-2 grid gap-2">
-            {here.map((item) => (
-              <button key={item.bdept} type="button" onClick={() => setOpenId(item.id)} className="rounded-xl border border-[#1d4e73] bg-card px-3 py-2 text-left">
-                <span className="block text-sm font-semibold">
-                  {item.place}, {item.street}
-                </span>
-                <span className={`text-xs ${meterColor(item.severity)}`}>Severity {item.severity}/10</span>
-              </button>
-            ))}
+            {caseFiles
+              .filter((item) => live[item.id]?.stage === "with_inspector")
+              .map((item) => (
+                <button key={item.id} type="button" draggable onDragStart={(event) => event.dataTransfer.setData("application/x-project", item.id)} onClick={() => putInWell(item.id)} className="rounded-xl border border-line bg-card px-3 py-3 text-left">
+                  <span className="block text-sm font-semibold">
+                    {item.place}, {item.street}
+                  </span>
+                  <span className="mt-1 block text-xs text-muted">{item.headline}</span>
+                </button>
+              ))}
           </div>
         </aside>
       </div>
@@ -154,36 +178,12 @@ export function InspectorView() {
   );
 }
 
-function seed(job: BridgeJob): Meter[] {
+function seed(id: string): Meter[] {
+  const values = SEED[id] ?? [5, 5, 5, 5];
   return [
-    { name: STARTERS[0], value: job.risk },
-    { name: STARTERS[1], value: job.safety },
-    { name: STARTERS[2], value: job.observations },
-    { name: STARTERS[3], value: job.severity },
+    { name: "Risk", value: values[0] },
+    { name: "Safety", value: values[1] },
+    { name: "Observations", value: values[2] },
+    { name: "Severity", value: values[3] },
   ];
-}
-
-function StatusCard({
-  item,
-  status,
-  stage,
-  onPick,
-}: {
-  item: BridgeJob;
-  status?: string;
-  stage?: string;
-  onPick: (id: string) => void;
-}) {
-  const delayed = status === "Delayed" || stage === "sent_back" || stage === "needs_changes";
-  const moving = status === "In progress" || stage === "approved";
-  const dot = delayed ? "bg-[#ff5d73]" : moving ? "bg-[#3dde8b]" : "bg-brass";
-  return (
-    <button type="button" onClick={() => onPick(item.id)} className="rounded-xl border border-[#1d4e73] bg-card px-3 py-2 text-left">
-      <span className="flex items-center gap-2 text-sm font-semibold">
-        <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
-        {item.place}, {item.street}
-      </span>
-      <span className="mt-1 block text-xs text-muted">{status || (stage ? stageLabel(stage as "approved") : `Rating ${item.rating}`)}</span>
-    </button>
-  );
 }

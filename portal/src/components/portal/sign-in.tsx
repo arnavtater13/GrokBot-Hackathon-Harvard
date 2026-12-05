@@ -1,61 +1,90 @@
 import { useState } from "react";
-import { type Role } from "@/data/cases";
+import { people, type Role } from "@/data/cases";
 import { usePortal } from "@/lib/portal-store";
-import { DeskSwitch } from "./frame";
-import { ProjectMap } from "./project-map";
+
+const desks: { role: Role; label: string }[] = [
+  { role: "manager", label: "Manager" },
+  { role: "engineer", label: "Working engineer" },
+  { role: "inspector", label: "Inspection engineer" },
+];
 
 export function SignIn() {
   const signIn = usePortal((state) => state.signIn);
   const [role, setRole] = useState<Role>("manager");
-  const [badge, setBadge] = useState("");
-  const [passcode, setPasscode] = useState("");
+  const person = people.find((item) => item.role === role) ?? people[2];
+  const [username, setUsername] = useState(person.email.split("@")[0]);
+  const [password, setPassword] = useState("");
+
+  function choose(next: Role) {
+    const match = people.find((item) => item.role === next);
+    setRole(next);
+    if (match) setUsername(match.email.split("@")[0]);
+  }
 
   return (
-    <main className="relative h-screen overflow-hidden bg-[#041018] text-ink">
-      <div className="absolute inset-0">
-        <ProjectMap backdrop />
-      </div>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#041018_78%)]" />
-      <header className="absolute right-4 top-4 z-20 flex items-center gap-3">
-        <p className="text-[10px] tracking-[0.28em] text-brass">MASSDOT</p>
-        <div className="pointer-events-auto">
-          <DeskSwitch current={role} onPick={setRole} />
+    <main className="grid min-h-screen bg-paper lg:grid-cols-2">
+      <section className="relative min-h-[42vh] overflow-hidden">
+        <img src="/bridge-night.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071422] via-[#071422]/20 to-[#14558f]/25" />
+        <div className="relative flex h-full flex-col justify-between p-6 sm:p-10">
+          <p className="text-xs font-medium tracking-[0.28em] text-brass">MASSDOT</p>
+          <div>
+            <p className="font-serif text-5xl uppercase leading-none text-white sm:text-7xl">Bridge operations</p>
+            <p className="mt-3 max-w-md text-sm text-white/80">Highway division · structures</p>
+          </div>
         </div>
-      </header>
+      </section>
+
       <form
-        className="relative z-10 flex h-full items-center justify-center px-4"
+        className="flex items-center px-6 py-10 sm:px-12"
         onSubmit={(event) => {
           event.preventDefault();
           signIn(role);
         }}
       >
-        <div className="w-full max-w-md rounded-3xl border border-[#3ec2ff]/40 bg-[#071422]/75 p-8 shadow-[0_0_80px_rgba(20,85,143,0.45)] backdrop-blur-md">
-          <p className="text-[11px] tracking-[0.32em] text-[#3ec2ff]">STRUCTURES</p>
-          <h1 className="mt-2 font-serif text-6xl uppercase leading-none text-white">Open the desk</h1>
-          <p className="mt-3 text-sm text-[#b7d7ee]">Massachusetts bridge file. The map behind this is the live set.</p>
-          <label className="mt-8 block text-xs uppercase tracking-[0.16em] text-muted" htmlFor="badge">
-            Badge
+        <div className="w-full max-w-md">
+          <p className="text-xs tracking-[0.22em] text-brass">EMPLOYEE SIGN IN</p>
+          <h1 className="mt-2 font-serif text-5xl uppercase text-ink">Welcome back</h1>
+          <label className="mt-8 block text-sm" htmlFor="username">
+            Username
           </label>
           <input
-            id="badge"
-            value={badge}
-            onChange={(event) => setBadge(event.target.value)}
+            id="username"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
             autoComplete="username"
-            className="mt-2 w-full border-b border-[#1d4e73] bg-transparent px-1 py-2 text-lg outline-none focus:border-brass"
+            className="mt-1 w-full rounded-lg border border-line bg-card px-3 py-3 text-sm"
           />
-          <label className="mt-5 block text-xs uppercase tracking-[0.16em] text-muted" htmlFor="passcode">
-            Passcode
+          <label className="mt-4 block text-sm" htmlFor="password">
+            Password
           </label>
           <input
-            id="passcode"
+            id="password"
             type="password"
-            value={passcode}
-            onChange={(event) => setPasscode(event.target.value)}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
             autoComplete="current-password"
-            className="mt-2 w-full border-b border-[#1d4e73] bg-transparent px-1 py-2 text-lg outline-none focus:border-brass"
+            className="mt-1 w-full rounded-lg border border-line bg-card px-3 py-3 text-sm"
           />
-          <button type="submit" className="mt-8 h-12 w-full rounded-full bg-brass text-sm font-semibold uppercase tracking-[0.18em] text-on-brass">
-            Enter
+          <fieldset className="mt-4">
+            <legend className="text-sm">Desk</legend>
+            <div className="mt-2 grid gap-2">
+              {desks.map((desk) => (
+                <button
+                  key={desk.role}
+                  type="button"
+                  onClick={() => choose(desk.role)}
+                  className={`h-11 rounded-lg border px-3 text-left text-sm ${
+                    role === desk.role ? "border-brass bg-navy text-on-navy" : "border-line bg-card"
+                  }`}
+                >
+                  {desk.label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <button type="submit" className="mt-6 h-12 w-full rounded-lg bg-brass text-sm font-semibold text-on-brass">
+            Sign in
           </button>
         </div>
       </form>
